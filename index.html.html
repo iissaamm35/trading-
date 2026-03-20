@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForexMind — Learn to Trade Profitably</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #f5f5f7;
+  --surface:   #ffffff;
+  --surface2:  #f0f0f2;
+  --border:    rgba(0,0,0,0.08);
+  --border2:   rgba(0,0,0,0.13);
+  --text:      #1d1d1f;
+  --text2:     #6e6e73;
+  --text3:     #aeaeb2;
+  --accent:    #0071e3;
+  --green:     #1a8c38;
+  --green-bg:  rgba(48,209,88,0.10);
+  --red:       #c62a1a;
+  --red-bg:    rgba(255,59,48,0.08);
+  --orange:    #b86800;
+  --orange-bg: rgba(255,149,0,0.10);
+  --gold:      #7d5a00;
+  --gold-bg:   rgba(212,160,23,0.10);
+  --blue-bg:   rgba(0,113,227,0.08);
+  --r:         10px;
+  --r2:        16px;
+  --r3:        22px;
+  --nav-h:     62px;
+  --sidebar-w: 260px;
+  --content-max: 740px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ─── TOP NAV ─── */
+#topnav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h);
+  background: rgba(245,245,247,0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 0.5px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 max(20px, env(safe-area-inset-left));
+  gap: 0;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 9px;
+  text-decoration: none; flex-shrink: 0;
+  margin-right: auto;
+}
+.nav-logo-mark {
+  width: 32px; height: 32px; border-radius: 9px;
+  background: linear-gradient(135deg, #001d3d, #0071e3);
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-logo-mark svg { width: 18px; height: 18px; }
+.nav-logo-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 18px; font-style: italic;
+  color: var(--text); letter-spacing: -0.2px;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 2px;
+  list-style: none;
+}
+.nav-links a {
+  display: block; padding: 6px 12px;
+  font-size: 14px; font-weight: 400;
+  color: var(--text2); text-decoration: none;
+  border-radius: var(--r);
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover { color: var(--text); background: rgba(0,0,0,0.05); }
+.nav-links a.active { color: var(--accent); font-weight: 500; }
+.nav-cta {
+  margin-left: 12px;
+  padding: 7px 16px;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: 20px;
+  font-size: 14px; font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer; text-decoration: none;
+  transition: opacity 0.15s;
+  white-space: nowrap;
+}
+.nav-cta:hover { opacity: 0.85; }
+#menu-btn {
+  display: none; background: none; border: none;
+  padding: 6px; cursor: pointer; color: var(--text);
+  margin-left: 8px;
+}
+#menu-btn svg { width: 22px; height: 22px; display: block; }
+
+/* ─── MOBILE NAV DRAWER ─── */
+#mobile-nav {
+  display: none; position: fixed;
+  top: var(--nav-h); left: 0; right: 0; bottom: 0;
+  background: rgba(245,245,247,0.97);
+  backdrop-filter: blur(20px);
+  z-index: 999; flex-direction: column;
+  padding: 16px 20px;
+  overflow-y: auto;
+}
+#mobile-nav.open { display: flex; }
+.mobile-nav-section { margin-bottom: 24px; }
+.mns-label { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; padding: 0 4px; }
+.mn-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px; border-radius: var(--r2);
+  cursor: pointer; color: var(--text);
+  font-size: 15px; transition: background 0.12s;
+  text-decoration: none;
+}
+.mn-item:hover, .mn-item.active { background: var(--surface); color: var(--accent); }
+.mn-icon { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+
+/* ─── LAYOUT ─── */
+#layout {
+  display: flex;
+  padding-top: var(--nav-h);
+  min-height: 100vh;
+}
+
+/* ─── SIDEBAR ─── */
+#sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  position: sticky; top: var(--nav-h);
+  height: calc(100vh - var(--nav-h));
+  overflow-y: auto; overflow-x: hidden;
+  padding: 20px 12px;
+  border-right: 0.5px solid var(--border);
+  background: var(--surface);
+  scrollbar-width: none;
+}
+#sidebar::-webkit-scrollbar { display: none; }
+.sb-section { margin-bottom: 20px; }
+.sb-label { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; padding: 0 10px; margin-bottom: 4px; }
+.sb-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: var(--r2);
+  cursor: pointer; color: var(--text2);
+  font-size: 14px; font-weight: 400;
+  transition: all 0.12s; text-decoration: none;
+  background: none; border: none; width: 100%; text-align: left;
+}
+.sb-item:hover { background: var(--bg); color: var(--text); }
+.sb-item.active { background: var(--blue-bg); color: var(--accent); font-weight: 500; }
+.sb-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.sb-badge { margin-left: auto; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 10px; flex-shrink: 0; }
+
+/* ─── MAIN CONTENT ─── */
+#main {
+  flex: 1; min-width: 0;
+  overflow-y: auto; overflow-x: hidden;
+}
+.page { display: none; min-height: calc(100vh - var(--nav-h)); }
+.page.active { display: block; }
+
+/* ─── PAGE PANELS ─── */
+.page-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 28px 80px;
+}
+.page-inner.narrow {
+  max-width: var(--content-max);
+}
+
+/* ─── HERO ─── */
+.hero {
+  background: linear-gradient(135deg, #001428 0%, #002d6b 55%, #0057b8 100%);
+  border-radius: var(--r3); margin-bottom: 36px;
+  padding: clamp(28px, 5vw, 52px); position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -60px; right: -60px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -80px; left: -40px;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: rgba(0,113,227,0.25);
+}
+.hero-eyebrow { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 10px; }
+.hero-title { font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(28px, 4vw, 46px); color: #fff; line-height: 1.12; margin-bottom: 12px; letter-spacing: -0.5px; position: relative; z-index: 1; }
+.hero-body { font-size: 15px; color: rgba(255,255,255,0.68); line-height: 1.65; margin-bottom: 24px; max-width: 520px; position: relative; z-index: 1; }
+.hero-stats { display: flex; gap: clamp(16px, 4vw, 40px); flex-wrap: wrap; position: relative; z-index: 1; }
+.hstat { }
+.hstat-n { font-size: clamp(20px, 3vw, 28px); font-weight: 700; color: #fff; letter-spacing: -0.5px; line-height: 1; }
+.hstat-l { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 3px; }
+.hero-btn {
+  display: inline-block; padding: 12px 24px;
+  background: rgba(255,255,255,0.12); color: #fff;
+  border: 0.5px solid rgba(255,255,255,0.2);
+  border-radius: 24px; font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: background 0.15s;
+  font-family: 'DM Sans', sans-serif; cursor: pointer; margin-right: 10px;
+}
+.hero-btn:hover { background: rgba(255,255,255,0.2); }
+.hero-btn.solid { background: #fff; color: #001d3d; border-color: #fff; }
+.hero-btn.solid:hover { background: rgba(255,255,255,0.9); }
+
+/* ─── SECTION HEADER ─── */
+.sec-hdr { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+.sec-hdr h2 { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 22px; color: var(--text); letter-spacing: -0.2px; }
+.sec-hdr .sec-count { font-size: 12px; color: var(--text3); font-weight: 500; }
+
+/* ─── MODULE GRID ─── */
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 14px; margin-bottom: 36px;
+}
+
+/* ─── LESSON CARD ─── */
+.lesson-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--r3);
+  overflow: hidden; cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: flex; flex-direction: column;
+}
+.lesson-card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.09); }
+.lc-thumb {
+  height: clamp(120px, 20vw, 160px);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; flex-shrink: 0;
+}
+.lc-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+.lc-tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; }
+.lc-title { font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(16px, 2vw, 19px); line-height: 1.25; color: var(--text); margin-bottom: 8px; }
+.lc-desc { font-size: 13px; color: var(--text2); line-height: 1.6; flex: 1; margin-bottom: 12px; }
+.lc-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--text2); }
+
+/* ─── PILL ─── */
+.pill { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.pill-blue { background: var(--blue-bg); color: var(--accent); }
+.pill-green { background: var(--green-bg); color: var(--green); }
+.pill-orange { background: var(--orange-bg); color: var(--orange); }
+.pill-red { background: var(--red-bg); color: var(--red); }
+.pill-gold { background: var(--gold-bg); color: var(--gold); }
+
+/* ─── LIST CARD ─── */
+.list-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r3); overflow: hidden; margin-bottom: 14px; }
+.list-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px; border-bottom: 0.5px solid var(--border);
+  cursor: pointer; transition: background 0.12s;
+}
+.list-row:last-child { border-bottom: none; }
+.list-row:hover { background: var(--bg); }
+.lr-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.lr-body { flex: 1; min-width: 0; }
+.lr-title { font-size: 15px; color: var(--text); line-height: 1.3; }
+.lr-sub { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.lr-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.chevron { color: var(--text3); font-size: 18px; opacity: 0.4; }
+
+/* ─── LESSON DETAIL OVERLAY ─── */
+#lesson-overlay {
+  position: fixed; inset: 0; z-index: 900;
+  background: var(--bg);
+  display: none; flex-direction: column;
+  overflow: hidden;
+}
+#lesson-overlay.open { display: flex; }
+#lo-topbar {
+  height: var(--nav-h); flex-shrink: 0;
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 clamp(16px, 4vw, 40px);
+  background: rgba(245,245,247,0.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid var(--border);
+}
+.lo-back {
+  display: flex; align-items: center; gap: 6px;
+  background: none; border: none; cursor: pointer;
+  font-size: 14px; font-weight: 500; color: var(--accent);
+  font-family: 'DM Sans', sans-serif; padding: 6px 0;
+  flex-shrink: 0;
+}
+.lo-back svg { width: 18px; height: 18px; }
+#lo-breadcrumb { font-size: 13px; color: var(--text2); }
+#lo-quiz-trigger {
+  margin-left: auto; padding: 7px 16px;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: 20px;
+  font-size: 13px; font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer; display: none;
+  white-space: nowrap;
+}
+#lo-quiz-trigger.visible { display: block; }
+#lo-body {
+  flex: 1; overflow-y: auto;
+  padding: clamp(24px, 4vw, 56px) clamp(16px, 5vw, 80px);
+  max-width: calc(var(--content-max) + 160px);
+  margin: 0 auto; width: 100%;
+  scrollbar-width: thin;
+}
+.ld-title { font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(24px, 3.5vw, 38px); color: var(--text); line-height: 1.15; margin-bottom: 28px; letter-spacing: -0.4px; }
+.ld-h { font-size: 18px; font-weight: 600; color: var(--text); margin: 28px 0 10px; }
+.ld-p { font-size: 15px; color: var(--text2); line-height: 1.75; margin-bottom: 14px; }
+.ld-callout { background: var(--blue-bg); border-left: 3px solid var(--accent); border-radius: 0 var(--r) var(--r) 0; padding: 13px 16px; margin: 16px 0; }
+.ld-callout p { font-size: 14px; color: var(--text); line-height: 1.65; }
+.ld-callout.green { background: var(--green-bg); border-color: #30d158; }
+.ld-callout.red { background: var(--red-bg); border-color: #ff3b30; }
+.ld-callout.orange { background: var(--orange-bg); border-color: #ff9500; }
+.formula { background: var(--surface2); border: 0.5px solid var(--border2); border-radius: var(--r); padding: 16px 18px; margin: 16px 0; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; color: var(--text); line-height: 1.7; white-space: pre-wrap; }
+.kv-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+.kv-table th { background: var(--surface2); font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; padding: 9px 14px; text-align: left; border-bottom: 0.5px solid var(--border); }
+.kv-table td { padding: 11px 14px; border-bottom: 0.5px solid var(--border); color: var(--text); vertical-align: top; }
+.kv-table tr:last-child td { border-bottom: none; }
+.kv-table tr:nth-child(even) td { background: rgba(0,0,0,0.015); }
+.chart-box { background: var(--surface2); border-radius: var(--r3); padding: 12px; margin: 20px 0; overflow: hidden; }
+.chart-box svg { display: block; width: 100%; }
+.tip-box { background: linear-gradient(135deg, #001428, #003d7a); border-radius: var(--r3); padding: 20px 22px; margin: 22px 0; }
+.tip-box .tip-label { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 5px; }
+.tip-box .tip-text { font-size: 14px; color: #fff; line-height: 1.7; }
+.rule-list { list-style: none; margin: 10px 0; }
+.rule-list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--border); font-size: 14px; color: var(--text); line-height: 1.6; align-items: flex-start; }
+.rule-list li:last-child { border-bottom: none; }
+.rule-num { width: 22px; height: 22px; min-width: 22px; border-radius: 50%; background: var(--blue-bg); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: var(--accent); margin-top: 2px; }
+
+/* ─── VIDEO CARDS ─── */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px; margin-bottom: 36px;
+}
+.vid-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r3); overflow: hidden; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+.vid-card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.09); }
+.vc-thumb {
+  aspect-ratio: 16/9; display: flex; align-items: center;
+  justify-content: center; position: relative; overflow: hidden;
+}
+.vc-play-btn { width: 52px; height: 52px; background: rgba(255,255,255,0.93); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2; transition: transform 0.15s; }
+.vc-thumb:hover .vc-play-btn { transform: scale(1.08); }
+.vc-play-btn svg { width: 22px; height: 22px; margin-left: 3px; }
+.vc-iframe-wrap { display: none; aspect-ratio: 16/9; }
+.vc-iframe-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+.vc-iframe-wrap.open { display: block; }
+.vc-thumb.hidden { display: none; }
+.vc-body { padding: 14px 16px 16px; }
+.vc-title { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.4; margin-bottom: 6px; }
+.vc-meta { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--text2); flex-wrap: wrap; }
+.vc-badge { background: var(--surface2); border-radius: 6px; padding: 2px 7px; font-size: 11px; }
+
+/* ─── TOOLS ─── */
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; margin-bottom: 24px; }
+.tool-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r3); padding: 20px 18px; cursor: pointer; transition: all 0.15s; }
+.tool-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-color: var(--accent); }
+.tc-icon { font-size: 30px; margin-bottom: 10px; }
+.tc-name { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.tc-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+/* ─── CALC MODAL ─── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1100;
+  background: rgba(0,0,0,0.3);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--surface); border-radius: var(--r3);
+  width: 100%; max-width: 480px;
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.2);
+  padding: 28px;
+  scrollbar-width: thin;
+}
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.modal-title { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 22px; color: var(--text); }
+.modal-close { width: 28px; height: 28px; border-radius: 50%; background: var(--surface2); border: none; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; color: var(--text2); }
+.calc-field { margin-bottom: 14px; }
+.calc-label { font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 5px; display: block; }
+.calc-input, .calc-select {
+  width: 100%; padding: 11px 14px;
+  background: var(--surface); border: 0.5px solid var(--border2);
+  border-radius: var(--r); font-size: 15px; color: var(--text);
+  font-family: 'DM Sans', sans-serif; outline: none;
+  transition: border-color 0.15s; appearance: none;
+}
+.calc-input:focus, .calc-select:focus { border-color: var(--accent); }
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.calc-result { background: linear-gradient(135deg, #001428, #003d7a); border-radius: var(--r2); padding: 20px; margin-top: 10px; }
+.cr-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.cr-val { font-size: 30px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+.cr-sub { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 3px; }
+.cr-detail { font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 8px; line-height: 1.6; }
+.result-status { border-radius: var(--r); padding: 10px 14px; margin-top: 10px; font-size: 13px; font-weight: 500; }
+.rs-good { background: var(--green-bg); color: var(--green); }
+.rs-ok { background: var(--orange-bg); color: var(--orange); }
+.rs-bad { background: var(--red-bg); color: var(--red); }
+
+/* ─── QUIZ MODAL ─── */
+#quiz-modal { position: fixed; inset: 0; z-index: 1200; background: var(--bg); display: none; flex-direction: column; overflow: hidden; }
+#quiz-modal.open { display: flex; }
+.quiz-header { height: var(--nav-h); flex-shrink: 0; display: flex; align-items: center; gap: 14px; padding: 0 clamp(16px,4vw,40px); background: rgba(245,245,247,0.88); backdrop-filter: blur(20px); border-bottom: 0.5px solid var(--border); }
+.quiz-progress-wrap { flex: 1; height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
+.quiz-progress-bar { height: 100%; background: var(--accent); transition: width 0.3s; }
+.quiz-body { flex: 1; overflow-y: auto; padding: clamp(28px,5vw,60px) clamp(16px,5vw,80px); max-width: 680px; margin: 0 auto; width: 100%; }
+.q-num { font-size: 12px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 20px; }
+.q-text { font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(20px,3vw,28px); color: var(--text); line-height: 1.3; margin-bottom: 28px; }
+.q-opt {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--r2); padding: 15px 18px; margin-bottom: 10px;
+  font-size: 15px; color: var(--text); cursor: pointer;
+  transition: all 0.15s; user-select: none;
+}
+.q-opt:hover { border-color: var(--accent); background: var(--blue-bg); }
+.q-opt.correct { background: var(--green-bg); border-color: #30d158; color: var(--green); }
+.q-opt.wrong { background: var(--red-bg); border-color: #ff3b30; color: var(--red); }
+.q-explain { background: var(--surface2); border-radius: var(--r2); padding: 14px 16px; font-size: 14px; color: var(--text2); line-height: 1.65; margin-top: 6px; display: none; }
+.q-explain.show { display: block; }
+
+/* ─── PROGRESS PAGE ─── */
+.prog-hero { background: linear-gradient(135deg, #001428, #0057b8); border-radius: var(--r3); padding: clamp(22px,4vw,40px); margin-bottom: 24px; position: relative; overflow: hidden; }
+.xp-bar-bg { height: 8px; background: rgba(255,255,255,0.15); border-radius: 4px; overflow: hidden; margin: 12px 0 6px; }
+.xp-bar-fill { height: 100%; background: #fff; border-radius: 4px; transition: width 0.6s ease; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); gap: 10px; margin-bottom: 24px; }
+.stat-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r3); padding: 18px 14px; text-align: center; }
+.sn { font-size: clamp(22px,3vw,28px); font-weight: 700; color: var(--text); letter-spacing: -0.5px; }
+.sl { font-size: 12px; color: var(--text2); margin-top: 4px; }
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px,1fr)); gap: 10px; margin-bottom: 24px; }
+.badge { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r3); padding: 16px 10px; text-align: center; }
+.badge.locked { opacity: 0.35; }
+.badge-em { font-size: 28px; margin-bottom: 6px; }
+.badge-name { font-size: 11px; font-weight: 500; color: var(--text2); line-height: 1.3; }
+
+/* ─── STRATEGIES PAGE ─── */
+.checklist-box { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r3); padding: 22px; margin-bottom: 24px; }
+.checklist-title { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 20px; color: var(--text); margin-bottom: 16px; }
+.cstep { display: flex; gap: 14px; padding: 12px 0; border-bottom: 0.5px solid var(--border); align-items: flex-start; }
+.cstep:last-child { border-bottom: none; }
+.cstep-num { width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background: var(--blue-bg); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--accent); }
+.cstep-body { font-size: 14px; color: var(--text); line-height: 1.6; }
+.cstep-body strong { font-weight: 600; color: var(--text); }
+
+/* ─── TOGGLE ─── */
+.tog { width: 44px; height: 26px; background: var(--surface2); border-radius: 13px; position: relative; cursor: pointer; transition: background 0.25s; flex-shrink: 0; border: 0.5px solid var(--border); }
+.tog.on { background: #30d158; border-color: #30d158; }
+.tog::after { content: ''; width: 20px; height: 20px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 3px; transition: transform 0.25s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+.tog.on::after { transform: translateX(18px); }
+
+/* ─── BUTTONS ─── */
+.btn { padding: 13px 24px; border-radius: 14px; border: none; font-size: 15px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: opacity 0.15s, transform 0.1s; display: inline-block; text-align: center; }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { opacity: 0.88; }
+.btn-ghost { background: transparent; color: var(--accent); border: 0.5px solid var(--border2); }
+.btn-ghost:hover { background: var(--blue-bg); }
+.btn-block { width: 100%; display: block; }
+
+/* ─── PROG BAR SMALL ─── */
+.prog-sm { height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; margin-top: 6px; }
+.prog-sm-fill { height: 100%; background: var(--accent); transition: width 0.4s; }
+
+/* ─── TOAST ─── */
+#toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(12px);
+  background: rgba(29,29,31,0.92); color: #fff;
+  padding: 10px 22px; border-radius: 30px;
+  font-size: 13px; white-space: nowrap;
+  opacity: 0; transition: all 0.25s; pointer-events: none;
+  z-index: 9999; backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp 0.4s ease both; }
+.fade-up-d1 { animation-delay: 0.06s; }
+.fade-up-d2 { animation-delay: 0.12s; }
+.fade-up-d3 { animation-delay: 0.18s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 860px) {
+  #sidebar { display: none; }
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  #menu-btn { display: flex; }
+}
+@media (max-width: 580px) {
+  .page-inner { padding: 24px 16px 60px; }
+  .module-grid { grid-template-columns: 1fr; }
+  .video-grid { grid-template-columns: 1fr; }
+  .tools-grid { grid-template-columns: 1fr 1fr; }
+  .stat-grid { grid-template-columns: repeat(3, 1fr); }
+  .calc-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 1280px) {
+  :root { --sidebar-w: 280px; }
+  .module-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── TOP NAV ─── -->
+<nav id="topnav">
+  <a class="nav-logo" href="#" onclick="showPage('learn');return false;">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24" fill="none">
+        <polyline points="3,17 8,12 13,14 21,6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="17" y1="21" x2="21" y2="21" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="21" y1="17" x2="21" y2="21" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="nav-logo-name">ForexMind</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active" id="nl-learn" onclick="showPage('learn');return false;">Learn</a></li>
+    <li><a href="#" id="nl-strategies" onclick="showPage('strategies');return false;">Strategy</a></li>
+    <li><a href="#" id="nl-videos" onclick="showPage('videos');return false;">Videos</a></li>
+    <li><a href="#" id="nl-tools" onclick="showPage('tools');return false;">Tools</a></li>
+    <li><a href="#" id="nl-progress" onclick="showPage('progress');return false;">Progress</a></li>
+  </ul>
+  <a class="nav-cta" href="#" onclick="showPage('learn');return false;">Start Learning</a>
+  <button id="menu-btn" onclick="toggleMobileNav()" aria-label="Menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+
+<!-- ─── MOBILE NAV ─── -->
+<div id="mobile-nav">
+  <div class="mobile-nav-section">
+    <div class="mns-label">Navigation</div>
+    <a class="mn-item" href="#" onclick="showPage('learn');closeMobileNav();return false;"><div class="mn-icon" style="background:rgba(0,113,227,.1)">📚</div>Learn</a>
+    <a class="mn-item" href="#" onclick="showPage('strategies');closeMobileNav();return false;"><div class="mn-icon" style="background:rgba(48,209,88,.1)">📈</div>Strategies</a>
+    <a class="mn-item" href="#" onclick="showPage('videos');closeMobileNav();return false;"><div class="mn-icon" style="background:rgba(255,59,48,.1)">🎬</div>Videos</a>
+    <a class="mn-item" href="#" onclick="showPage('tools');closeMobileNav();return false;"><div class="mn-icon" style="background:rgba(255,149,0,.1)">🛠</div>Tools</a>
+    <a class="mn-item" href="#" onclick="showPage('progress');closeMobileNav();return false;"><div class="mn-icon" style="background:rgba(175,82,222,.1)">📊</div>Progress</a>
+  </div>
+</div>
+
+<!-- ─── MAIN LAYOUT ─── -->
+<div id="layout">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="sb-section">
+      <div class="sb-label">Learn</div>
+      <button class="sb-item active" id="sb-learn" onclick="showPage('learn')"><div class="sb-icon" style="background:rgba(0,113,227,.1)">📚</div>All Lessons</button>
+      <button class="sb-item" id="sb-strategies" onclick="showPage('strategies')"><div class="sb-icon" style="background:rgba(48,209,88,.1)">📈</div>Strategies</button>
+      <button class="sb-item" id="sb-videos" onclick="showPage('videos')"><div class="sb-icon" style="background:rgba(255,59,48,.1)">🎬</div>Video Lessons</button>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">Practice</div>
+      <button class="sb-item" id="sb-tools" onclick="showPage('tools')"><div class="sb-icon" style="background:rgba(255,149,0,.1)">🛠</div>Trading Tools</button>
+      <button class="sb-item" id="sb-progress" onclick="showPage('progress')"><div class="sb-icon" style="background:rgba(175,82,222,.1)">📊</div>My Progress</button>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">Modules</div>
+      <button class="sb-item" onclick="openLesson('what-is-forex')"><div class="sb-icon" style="font-size:13px;background:rgba(0,113,227,.07)">1.1</div>What is Forex</button>
+      <button class="sb-item" onclick="openLesson('pairs-pips')"><div class="sb-icon" style="font-size:13px;background:rgba(0,113,227,.07)">1.2</div>Pairs & Pips</button>
+      <button class="sb-item" onclick="openLesson('sessions')"><div class="sb-icon" style="font-size:13px;background:rgba(0,113,227,.07)">1.3</div>Sessions</button>
+      <button class="sb-item" onclick="openLesson('price-action')"><div class="sb-icon" style="font-size:13px;background:rgba(255,149,0,.07)">2.1</div>Price Action</button>
+      <button class="sb-item" onclick="openLesson('support-resistance')"><div class="sb-icon" style="font-size:13px;background:rgba(255,149,0,.07)">2.2</div>S&amp;R</button>
+      <button class="sb-item" onclick="openLesson('candlesticks')"><div class="sb-icon" style="font-size:13px;background:rgba(255,149,0,.07)">2.3</div>Candlesticks</button>
+      <button class="sb-item" onclick="openLesson('indicators')"><div class="sb-icon" style="font-size:13px;background:rgba(255,59,48,.07)">3.1</div>Indicators</button>
+      <button class="sb-item" onclick="openLesson('risk-management')"><div class="sb-icon" style="font-size:13px;background:rgba(212,160,23,.07)">4.1</div>Risk Mgmt ⭐</button>
+      <button class="sb-item" onclick="openLesson('trend-following')"><div class="sb-icon" style="font-size:13px;background:rgba(255,59,48,.07)">5.1</div>Trend Follow</button>
+      <button class="sb-item" onclick="openLesson('smc')"><div class="sb-icon" style="font-size:13px;background:rgba(255,59,48,.07)">5.3</div>SMC / ICT</button>
+      <button class="sb-item" onclick="openLesson('psychology')"><div class="sb-icon" style="font-size:13px;background:rgba(0,113,227,.07)">6.1</div>Psychology</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main id="main">
+
+    <!-- ════ PAGE: LEARN ════ -->
+    <div class="page active" id="page-learn">
+      <div class="page-inner">
+
+        <div class="hero fade-up">
+          <div class="hero-eyebrow">Your Trading Journey</div>
+          <div class="hero-title">Become the Trader<br>the Market Respects</div>
+          <div class="hero-body">8 modules. 47 lessons. No fluff. Built to take you from zero to consistently profitable — with institutional knowledge most traders never learn.</div>
+          <div class="hero-stats">
+            <div class="hstat"><div class="hstat-n">47</div><div class="hstat-l">Lessons</div></div>
+            <div class="hstat"><div class="hstat-n">8</div><div class="hstat-l">Modules</div></div>
+            <div class="hstat"><div class="hstat-n">$7.5T</div><div class="hstat-l">Daily Volume</div></div>
+            <div class="hstat"><div class="hstat-n">7</div><div class="hstat-l">Videos</div></div>
+          </div>
+        </div>
+
+        <!-- MODULE 1 -->
+        <div class="sec-hdr fade-up fade-up-d1"><h2>Module 1 — Foundations</h2><span class="sec-count">5 lessons</span></div>
+        <div class="module-grid fade-up fade-up-d2">
+
+          <div class="lesson-card" onclick="openLesson('what-is-forex')">
+            <div class="lc-thumb" style="background:linear-gradient(135deg,#001d3d,#0057b8)">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+                <text x="24" y="72" fill="rgba(255,255,255,.1)" font-size="68" font-weight="800" font-family="sans-serif">$7T</text>
+                <text x="24" y="110" fill="rgba(255,255,255,.07)" font-size="42" font-weight="700" font-family="sans-serif">DAILY</text>
+                <circle cx="300" cy="65" r="48" fill="rgba(255,255,255,.05)"/>
+                <circle cx="300" cy="65" r="30" fill="rgba(255,255,255,.06)"/>
+                <text x="282" y="73" fill="rgba(255,255,255,.5)" font-size="22" font-weight="700" font-family="sans-serif">FX</text>
+                <text x="24" y="148" fill="rgba(255,255,255,.35)" font-size="12" font-family="sans-serif">EUR/USD · GBP/USD · USD/JPY · AUD/USD</text>
+              </svg>
+            </div>
+            <div class="lc-body">
+              <div class="lc-tag" style="color:var(--accent)">Lesson 1.1</div>
+              <div class="lc-title">What is Forex & Why It's the Biggest Market on Earth</div>
+              <div class="lc-desc">The $7.5 trillion daily market, who the players are, and why retail traders can compete.</div>
+              <div class="lc-meta"><span>📖 8 min</span><span class="pill pill-green">Beginner</span><span>+ Quiz</span></div>
+            </div>
+          </div>
+
+          <div class="lesson-card" onclick="openLesson('pairs-pips')">
+            <div class="lc-thumb" style="background:linear-gradient(135deg,#0f2027,#2c5364)">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+                <rect x="20" y="32" width="130" height="78" rx="12" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+                <text x="85" y="64" text-anchor="middle" fill="rgba(255,255,255,.9)" font-size="20" font-weight="700" font-family="sans-serif">EUR</text>
+                <text x="85" y="84" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="12" font-family="sans-serif">Base Currency</text>
+                <text x="182" y="80" fill="rgba(255,255,255,.4)" font-size="32" font-weight="300" font-family="sans-serif">/</text>
+                <rect x="200" y="32" width="130" height="78" rx="12" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+                <text x="265" y="64" text-anchor="middle" fill="rgba(255,255,255,.9)" font-size="20" font-weight="700" font-family="sans-serif">USD</text>
+                <text x="265" y="84" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="12" font-family="sans-serif">Quote Currency</text>
+                <text x="180" y="132" text-anchor="middle" fill="rgba(255,255,255,.3)" font-size="11" font-family="sans-serif">1 pip = 0.0001 · 1 lot = 100,000 units</text>
+              </svg>
+            </div>
+            <div class="lc-body">
+              <div class="lc-tag" style="color:var(--accent)">Lesson 1.2</div>
+              <div class="lc-title">Currency Pairs, Pips, Lots & Leverage Explained</div>
+              <div class="lc-desc">Master the language. Know what you're trading, how profits are calculated, and how leverage works for and against you.</div>
+              <div class="lc-meta"><span>📖 10 min</span><span class="pill pill-green">Beginner</span></div>
+            </div>
+          </div>
+
+          <div class="lesson-card" onclick="openLesson('sessions')">
+            <div class="lc-thumb" style="background:#0f0f0f">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+                <rect x="12" y="22" width="72" height="100" rx="10" fill="#1a1a2e" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+                <text x="48" y="56" text-anchor="middle" fill="#4fc3f7" font-size="10" font-weight="600" font-family="sans-serif">TOKYO</text>
+                <text x="48" y="74" text-anchor="middle" fill="rgba(255,255,255,.8)" font-size="13" font-weight="700" font-family="sans-serif">00:00</text>
+                <text x="48" y="90" text-anchor="middle" fill="#30d158" font-size="9" font-family="sans-serif">OPEN</text>
+                <rect x="96" y="22" width="72" height="100" rx="10" fill="#1a1a2e" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+                <text x="132" y="56" text-anchor="middle" fill="#ef9a9a" font-size="10" font-weight="600" font-family="sans-serif">LONDON</text>
+                <text x="132" y="74" text-anchor="middle" fill="rgba(255,255,255,.8)" font-size="13" font-weight="700" font-family="sans-serif">08:00</text>
+                <text x="132" y="90" text-anchor="middle" fill="#30d158" font-size="9" font-family="sans-serif">OPEN</text>
+                <rect x="180" y="18" width="88" height="108" rx="10" fill="#0f2d20" stroke="rgba(48,209,88,.4)" stroke-width="1.5"/>
+                <text x="224" y="50" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="9" font-weight="600" font-family="sans-serif">🔥 OVERLAP</text>
+                <text x="224" y="68" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="sans-serif">13:00–17:00</text>
+                <text x="224" y="84" text-anchor="middle" fill="#30d158" font-size="9" font-family="sans-serif">BEST TIME</text>
+                <rect x="280" y="22" width="72" height="100" rx="10" fill="#1a1a2e" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+                <text x="316" y="56" text-anchor="middle" fill="#ffd54f" font-size="10" font-weight="600" font-family="sans-serif">NEW YORK</text>
+                <text x="316" y="74" text-anchor="middle" fill="rgba(255,255,255,.8)" font-size="13" font-weight="700" font-family="sans-serif">13:00</text>
+                <text x="316" y="90" text-anchor="middle" fill="#30d158" font-size="9" font-family="sans-serif">OPEN</text>
+              </svg>
+            </div>
+            <div class="lc-body">
+              <div class="lc-tag" style="color:var(--accent)">Lesson 1.3</div>
+              <div class="lc-title">Market Sessions & When to Trade</div>
+              <div class="lc-desc">Tokyo, London, New York. Know when to hunt setups for maximum edge and when to stay away.</div>
+              <div class="lc-meta"><span>📖 7 min</span><span class="pill pill-green">Beginner</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- MODULE 2 -->
+        <div class="sec-hdr"><h2>Module 2 — Market Structure</h2><span class="sec-count">4 lessons</span></div>
+        <div class="module-grid">
+
+          <div class="lesson-card" onclick="openLesson('price-action')">
+            <div class="lc-thumb" style="background:#0f1923">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+                <polyline points="20,128 55,108 88,116 125,83 158,92 195,60 228,70 265,44 298,52 340,28" fill="none" stroke="#30d158" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="125" cy="83" r="4" fill="#30d158"/><text x="130" y="77" fill="rgba(48,209,88,.85)" font-size="10" font-family="sans-serif" font-weight="700">HH</text>
+                <circle cx="195" cy="60" r="4" fill="#30d158"/><text x="200" y="54" fill="rgba(48,209,88,.85)" font-size="10" font-family="sans-serif" font-weight="700">HH</text>
+                <circle cx="265" cy="44" r="4" fill="#30d158"/><text x="270" y="38" fill="rgba(48,209,88,.85)" font-size="10" font-family="sans-serif" font-weight="700">HH</text>
+                <circle cx="88" cy="116" r="4" fill="#4fc3f7"/><text x="60" y="135" fill="rgba(79,195,247,.85)" font-size="10" font-family="sans-serif" font-weight="700">HL</text>
+                <circle cx="158" cy="92" r="4" fill="#4fc3f7"/><text x="130" y="108" fill="rgba(79,195,247,.85)" font-size="10" font-family="sans-serif" font-weight="700">HL</text>
+                <circle cx="228" cy="70" r="4" fill="#4fc3f7"/><text x="200" y="86" fill="rgba(79,195,247,.85)" font-size="10" font-family="sans-serif" font-weight="700">HL</text>
+                <text x="20" y="152" fill="rgba(255,255,255,.25)" font-size="10" font-family="sans-serif">Uptrend = Higher Highs + Higher Lows</text>
+              </svg>
+            </div>
+            <div class="lc-body">
+              <div class="lc-tag" style="color:var(--orange)">Lesson 2.1</div>
+              <div class="lc-title">Price Action & Market Structure</div>
+              <div class="lc-desc">The language the market speaks. Read structure before any indicator — it's the root of all edge.</div>
+              <div class="lc-meta"><span>📖 12 min</span><span class="pill pill-orange">Intermediate</span><span>+ Quiz</span></div>
+            </div>
+          </div>
+
+          <div class="lesson-card" onclick="openLesson('support-resistance')">
+            <div class="lc-thumb" style="background:#0f1923">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+                <line x1="20" y1="36" x2="340" y2="36" stroke="rgba(255,59,48,.65)" stroke-width="1.5" stroke-dasharray="6,4"/>
+                <text x="20" y="28" fill="rgba(255,59,48,.8)" font-size="10" font-family="sans-serif" font-weight="600">RESISTANCE</text>
+                <line x1="20" y1="128" x2="340" y2="128" stroke="rgba(48,209,88,.65)" stroke-width="1.5" stroke-dasharray="6,4"/>
+                <text x="20" y="148" fill="rgba(48,209,88,.8)" font-size="10" font-family="sans-serif" font-weight="600">SUPPORT</text>
+                <polyline points="20,100 55,82 85,112 118,56 148,102 178,44 208,74 238,42 268,86 298,36 330,72" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="118" y1="56" x2="118" y2="36" stroke="rgba(255,59,48,.7)" stroke-width="1.5"/>
+                <line x1="178" y1="44" x2="178" y2="36" stroke="rgba(255,59,48,.7)" stroke-width="1.5"/>
+                <line x1="238" y1="42" x2="238" y2="36" stroke="rgba(255,59,48,.7)" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="lc-body">
+              <div class="lc-tag" style="color:var(--orange)">Lesson 2.2</div>
+              <div class="lc-title">Support & Resistance — The Most Powerful Zones</div>
+              <div class="lc-desc">Where price bounces, reverses, and consolidates. Where the big money is placed — learn to find it.</div>
+              <div class="lc-meta"><span>📖 11 min</span><span class="pill pill-orange">Intermediate</span></div>
+            </div>
+          </div>
+
+          <div class="lesson-card" onclick="openLesson('candlesticks')">
+            <div class="lc-thumb" style="background:#0f1923">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+                <g><line x1="36" y1="14" x2="36" y2="130" stroke="rgba(255,59,48,.35)" stroke-width="1"/><rect x="28" y="42" width="16" height="52" rx="2" fill="#ff3b30" opacity=".85"/></g>
+                <g><line x1="76" y1="18" x2="76" y2="118" stroke="rgba(255,59,48,.35)" stroke-width="1"/><rect x="68" y="36" width="16" height="48" rx="2" fill="#ff3b30" opacity=".85"/></g>
+                <g><line x1="116" y1="28" x2="116" y2="122" stroke="rgba(48,209,88,.35)" stroke-width="1"/><rect x="108" y="60" width="16" height="48" rx="2" fill="#30d158" opacity=".85"/></g>
+                <g><line x1="156" y1="22" x2="156" y2="118" stroke="rgba(255,255,255,.35)" stroke-width="1"/><rect x="148" y="68" width="16" height="4" rx="1" fill="rgba(255,255,255,.6)"/></g>
+                <g><line x1="196" y1="44" x2="196" y2="118" stroke="rgba(48,209,88,.35)" stroke-width="1"/><rect x="188" y="64" width="16" height="42" rx="2" fill="#30d158" opacity=".85"/></g>
+                <g><line x1="236" y1="18" x2="236" y2="100" stroke="rgba(48,209,88,.35)" stroke-width="1"/><rect x="228" y="38" width="16" height="50" rx="2" fill="#30d158" opacity=".85"/></g>
+                <g><line x1="276" y1="36" x2="276" y2="120" stroke="rgba(48,209,88,.35)" stroke-width="1"/><rect x="268" y="38" width="16" height="18" rx="2" fill="#30d158" opacity=".85"/></g>
+                <g><line x1="316" y1="14" x2="316" y2="104" stroke="rgba(48,209,88,.35)" stroke-width="1"/><rect x="308" y="28" width="16" height="58" rx="2" fill="#30d158" opacity=".85"/></g>
+                <text x="100" y="148" fill="rgba(255,255,255,.25)" font-size="10" font-family="sans-serif">Candlestick Patterns — The 6 That Matter</text>
+              </svg>
+            </div>
+            <div class="lc-body">
+              <div class="lc-tag" style="color:var(--orange)">Lesson 2.3</div>
+              <div class="lc-title">Candlestick Patterns That Actually Matter</div>
+              <div class="lc-desc">Doji, Hammer, Engulfing, Pin Bar. These patterns predict reversals — master the 6 that matter most.</div>
+              <div class="lc-meta"><span>📖 13 min</span><span class="pill pill-orange">Intermediate</span><span>+ Quiz</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- MODULE 3 -->
+        <div class="sec-hdr"><h2>Module 3 — Technical Analysis</h2><span class="sec-count">4 lessons</span></div>
+        <div class="module-grid">
+          <div class="lesson-card" onclick="openLesson('indicators')">
+            <div class="lc-thumb" style="background:#0b1120">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+                <polyline points="20,90 55,68 90,78 130,46 165,60 205,34 240,48 278,28 318,22 348,18" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+                <polyline points="20,100 55,82 90,88 130,60 165,72 205,46 240,60 278,40 318,34 348,30" fill="none" stroke="#0071e3" stroke-width="2"/>
+                <polyline points="20,112 55,102 90,100 130,86 165,86 205,72 240,78 278,62 318,56 348,50" fill="none" stroke="#ff9500" stroke-width="2"/>
+                <rect x="20" y="126" width="280" height="20" rx="4" fill="rgba(255,255,255,.04)"/>
+                <polyline points="20,140 65,132 110,138 155,126 200,132 245,122 290,126 335,120" fill="none" stroke="#af52de" stroke-width="1.5"/>
+                <rect x="20" y="114" width="8" height="3" rx="1" fill="#0071e3"/><text x="32" y="118" fill="rgba(255,255,255,.45)" font-size="9" font-family="sans-serif">EMA 20</text>
+                <rect x="78" y="114" width="8" height="3" rx="1" fill="#ff9500"/><text x="90" y="118" fill="rgba(255,255,255,.45)" font-size="9" font-family="sans-serif">EMA 50</text>
+                <rect x="136" y="114" width="8" height="3" rx="1" fill="#af52de"/><text x="148" y="118" fill="rgba(255,255,255,.45)" font-size="9" font-family="sans-serif">RSI</text>
+              </svg>
+            </div>
+            <div class="lc-body">
+              <div class="lc-tag" style="color:var(--red)">Lesson 3.1</div>
+              <div class="lc-title">The 5 Indicators Every Profitable Trader Uses</div>
+              <div class="lc-desc">EMA, RSI, MACD, Bollinger Bands, Fibonacci. Use them without overcrowding your chart.</div>
+              <div class="lc-meta"><span>📖 15 min</span><span class="pill pill-red">Advanced</span><span>+ Quiz</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 4 -->
+        <div class="sec-hdr"><h2>Module 4 — Risk Management 🏆</h2><span class="sec-count">3 lessons · Must complete</span></div>
+        <div class="module-grid">
+          <div class="lesson-card" onclick="openLesson('risk-management')" style="border-color:rgba(212,160,23,0.3)">
+            <div class="lc-thumb" style="background:linear-gradient(135deg,#1a0a00,#3d1500)">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+                <rect x="14" y="20" width="148" height="110" rx="12" fill="rgba(255,59,48,.07)" stroke="rgba(255,59,48,.25)" stroke-width="1"/>
+                <text x="88" y="42" text-anchor="middle" fill="rgba(255,59,48,.8)" font-size="10" font-weight="700" font-family="sans-serif">❌ BAD TRADER</text>
+                <polyline points="24,90 50,62 75,100 100,32 125,118 148,110" fill="none" stroke="rgba(255,59,48,.7)" stroke-width="1.5" stroke-linecap="round"/>
+                <text x="88" y="120" text-anchor="middle" fill="rgba(255,59,48,.55)" font-size="9" font-family="sans-serif">Risking 20%/trade</text>
+                <rect x="196" y="20" width="148" height="110" rx="12" fill="rgba(48,209,88,.07)" stroke="rgba(48,209,88,.25)" stroke-width="1"/>
+                <text x="270" y="42" text-anchor="middle" fill="rgba(48,209,88,.8)" font-size="10" font-weight="700" font-family="sans-serif">✓ SMART TRADER</text>
+                <polyline points="206,105 228,95 252,86 276,74 300,60 320,50 336,44" fill="none" stroke="rgba(48,209,88,.7)" stroke-width="1.5" stroke-linecap="round"/>
+                <text x="270" y="120" text-anchor="middle" fill="rgba(48,209,88,.55)" font-size="9" font-family="sans-serif">Risking 1-2%/trade</text>
+              </svg>
+            </div>
+            <div class="lc-body">
+              <div class="lc-tag" style="color:#b86800">Lesson 4.1 ⭐ CRITICAL</div>
+              <div class="lc-title">Risk Management — The Lesson That Keeps You Alive</div>
+              <div class="lc-desc">95% of traders blow accounts because of this. The 1-2% rule, position sizing, R:R ratio, and stop loss placement that pros use every trade.</div>
+              <div class="lc-meta"><span>📖 14 min</span><span class="pill pill-gold">Must Read</span><span>+ Quiz</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 5 -->
+        <div class="sec-hdr"><h2>Module 5 — Winning Strategies</h2><span class="sec-count">5 lessons</span></div>
+        <div class="module-grid">
+
+          <div class="lesson-card" onclick="openLesson('trend-following')">
+            <div class="lc-thumb" style="background:#0f1923">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+                <polyline points="20,128 60,106 92,114 132,80 158,90 198,54 224,64 264,36 296,46 340,24" fill="none" stroke="#30d158" stroke-width="2.5" stroke-linecap="round"/>
+                <polyline points="20,132 65,116 115,102 162,86 210,68 258,50 310,34 348,26" fill="none" stroke="#0071e3" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <polygon points="92,106 100,120 84,120" fill="#0071e3" opacity=".9"/>
+                <polygon points="158,82 166,96 150,96" fill="#0071e3" opacity=".9"/>
+                <polygon points="224,56 232,70 216,70" fill="#0071e3" opacity=".9"/>
+                <text x="92" y="138" fill="rgba(0,113,227,.8)" font-size="9" font-family="sans-serif">BUY</text>
+                <text x="158" y="112" fill="rgba(0,113,227,.8)" font-size="9" font-family="sans-serif">BUY</text>
+                <text x="224" y="86" fill="rgba(0,113,227,.8)" font-size="9" font-family="sans-serif">BUY</text>
+                <text x="230" y="148" fill="rgba(0,113,227,.55)" font-size="9" font-family="sans-serif">— EMA 20</text>
+              </svg>
+            </div>
+            <div class="lc-body">
+              <div class="lc-tag" style="color:var(--red)">Lesson 5.1</div>
+              <div class="lc-title">Trend Following — Trade WITH the Market, Not Against It</div>
+              <div class="lc-desc">The #1 rule of profitable trading. Identify trend on higher timeframes, enter on pullbacks.</div>
+              <div class="lc-meta"><span>📖 11 min</span><span class="pill pill-red">Advanced</span><span>+ Quiz</span></div>
+            </div>
+          </div>
+
+          <div class="lesson-card" onclick="openLesson('smc')">
+            <div class="lc-thumb" style="background:#080c14">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+                <rect x="100" y="72" width="52" height="40" rx="4" fill="rgba(0,113,227,.18)" stroke="rgba(0,113,227,.5)" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="126" y="88" text-anchor="middle" fill="rgba(0,113,227,.9)" font-size="8" font-weight="700" font-family="sans-serif">ORDER</text>
+                <text x="126" y="102" text-anchor="middle" fill="rgba(0,113,227,.9)" font-size="8" font-weight="700" font-family="sans-serif">BLOCK</text>
+                <polyline points="20,100 55,88 80,94 100,80 152,112 182,74 224,56 268,66 310,42 340,40" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round"/>
+                <polyline points="118,106 128,128 138,108" fill="none" stroke="rgba(255,59,48,.7)" stroke-width="1.5" stroke-linecap="round"/>
+                <text x="108" y="148" fill="rgba(255,59,48,.55)" font-size="9" font-family="sans-serif">Liquidity Grab / Stop Hunt</text>
+                <line x1="152" y1="112" x2="224" y2="56" stroke="rgba(48,209,88,.5)" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <polygon points="224,51 232,62 216,62" fill="rgba(48,209,88,.8)"/>
+              </svg>
+            </div>
+            <div class="lc-body">
+              <div class="lc-tag" style="color:var(--red)">Lesson 5.3 🔥</div>
+              <div class="lc-title">Smart Money Concepts — Trade Like Institutions</div>
+              <div class="lc-desc">Order blocks, liquidity hunts, BOS/CHOCH. The institutional playbook retail traders never see.</div>
+              <div class="lc-meta"><span>📖 18 min</span><span class="pill pill-red">Advanced</span></div>
+            </div>
+          </div>
+
+          <div class="lesson-card" onclick="openLesson('breakout')">
+            <div class="lc-thumb" style="background:#0f1923">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+                <line x1="20" y1="50" x2="200" y2="50" stroke="rgba(255,59,48,.6)" stroke-width="1.5" stroke-dasharray="5,4"/>
+                <line x1="20" y1="110" x2="200" y2="110" stroke="rgba(48,209,88,.6)" stroke-width="1.5" stroke-dasharray="5,4"/>
+                <polyline points="20,100 50,95 80,105 110,94 140,106 170,92 200,95" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round"/>
+                <polyline points="200,95 215,68 235,42 260,36 290,30 320,24 348,20" fill="none" stroke="#30d158" stroke-width="2.5" stroke-linecap="round"/>
+                <polygon points="215,62 224,75 206,75" fill="#0071e3" opacity=".9"/>
+                <text x="210" y="92" fill="rgba(0,113,227,.8)" font-size="9" font-family="sans-serif">BUY retest</text>
+                <text x="20" y="42" fill="rgba(255,59,48,.7)" font-size="9" font-family="sans-serif" font-weight="600">RESISTANCE → broken → now SUPPORT</text>
+              </svg>
+            </div>
+            <div class="lc-body">
+              <div class="lc-tag" style="color:var(--red)">Lesson 5.2</div>
+              <div class="lc-title">Breakout Strategy — Catch the Explosive Move</div>
+              <div class="lc-desc">Trade the transition from consolidation to trending. Enter on the retest for best R:R.</div>
+              <div class="lc-meta"><span>📖 10 min</span><span class="pill pill-red">Advanced</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- MODULE 6 -->
+        <div class="sec-hdr"><h2>Module 6 — Trading Psychology</h2><span class="sec-count">3 lessons</span></div>
+        <div class="module-grid" style="margin-bottom:0">
+          <div class="lesson-card" onclick="openLesson('psychology')">
+            <div class="lc-thumb" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+                <text x="20" y="26" fill="rgba(255,255,255,.45)" font-size="11" font-weight="600" font-family="sans-serif">The Emotional Cycle of a Losing Trader</text>
+                <polyline points="20,100 55,68 80,46 105,60 132,88 150,108 168,124 192,130 216,122 240,106 264,86 288,68 312,56 340,50" fill="none" stroke="rgba(255,149,0,.8)" stroke-width="2" stroke-linecap="round"/>
+                <text x="55" y="62" fill="rgba(48,209,88,.7)" font-size="9" font-family="sans-serif">Euphoria</text>
+                <text x="120" y="106" fill="rgba(255,149,0,.7)" font-size="9" font-family="sans-serif">Anxiety</text>
+                <text x="158" y="143" fill="rgba(255,59,48,.7)" font-size="9" font-family="sans-serif">Panic</text>
+                <text x="300" y="45" fill="rgba(0,113,227,.8)" font-size="9" font-family="sans-serif">Discipline</text>
+              </svg>
+            </div>
+            <div class="lc-body">
+              <div class="lc-tag" style="color:var(--accent)">Lesson 6.1 🧠</div>
+              <div class="lc-title">The Psychology of a Profitable Trader</div>
+              <div class="lc-desc">FOMO, revenge trading, overconfidence, loss aversion. Rewire your brain to stay cold and systematic.</div>
+              <div class="lc-meta"><span>📖 12 min</span><span class="pill pill-blue">Psychology</span><span>+ Quiz</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ════ PAGE: STRATEGIES ════ -->
+    <div class="page" id="page-strategies">
+      <div class="page-inner">
+        <div class="hero" style="background:linear-gradient(135deg,#0a1f0a,#1a4a1a,#2a7a2a)">
+          <div class="hero-eyebrow">Playbooks</div>
+          <div class="hero-title">Proven Strategies.<br>Real Edge.</div>
+          <div class="hero-body">Pick one strategy. Master it completely. Only then add another. Jumping between strategies is why most traders fail.</div>
+        </div>
+
+        <div class="sec-hdr"><h2>The Master Trade Checklist</h2></div>
+        <div class="checklist-box">
+          <div class="checklist-title">Run this before every single trade — no exceptions.</div>
+          <div class="cstep"><div class="cstep-num">1</div><div class="cstep-body"><strong>Higher TF trend:</strong> Is the Daily/H4 in a clear trend? Only take trades in that direction. If unclear, skip.</div></div>
+          <div class="cstep"><div class="cstep-num">2</div><div class="cstep-body"><strong>Key level:</strong> Is price at a high-probability zone? (S/R, order block, EMA, Fibonacci 61.8%)</div></div>
+          <div class="cstep"><div class="cstep-num">3</div><div class="cstep-body"><strong>Confirmation signal:</strong> Is there a candlestick pattern confirming the rejection? (Pin bar, engulfing, hammer)</div></div>
+          <div class="cstep"><div class="cstep-num">4</div><div class="cstep-body"><strong>Risk defined:</strong> Stop loss placed. Risk ≤ 1-2% of account. R:R ratio ≥ 1:2.</div></div>
+          <div class="cstep"><div class="cstep-num">5</div><div class="cstep-body"><strong>Execute or wait:</strong> If all 5 align → enter with confidence. If not → no trade. Patience is profit.</div></div>
+        </div>
+
+        <div class="sec-hdr"><h2>Strategy Library</h2></div>
+        <div class="list-card">
+          <div class="list-row" onclick="openLesson('trend-following')"><div class="lr-icon" style="background:rgba(48,209,88,.1)">📈</div><div class="lr-body"><div class="lr-title">Trend Following</div><div class="lr-sub">Higher TF direction + pullback entries to EMA/support</div></div><div class="lr-right"><span class="pill pill-green">Best for beginners</span><span class="chevron">›</span></div></div>
+          <div class="list-row" onclick="openLesson('breakout')"><div class="lr-icon" style="background:rgba(255,149,0,.1)">⚡</div><div class="lr-body"><div class="lr-title">Breakout Strategy</div><div class="lr-sub">Trade consolidation breakouts on retest</div></div><div class="lr-right"><span class="pill pill-orange">Intermediate</span><span class="chevron">›</span></div></div>
+          <div class="list-row" onclick="openLesson('support-resistance')"><div class="lr-icon" style="background:rgba(0,113,227,.1)">🎯</div><div class="lr-body"><div class="lr-title">Support & Resistance Trading</div><div class="lr-sub">Buy support, sell resistance, ride to next zone</div></div><div class="lr-right"><span class="pill pill-blue">Reliable</span><span class="chevron">›</span></div></div>
+          <div class="list-row" onclick="openLesson('smc')"><div class="lr-icon" style="background:rgba(175,82,222,.1)">🏦</div><div class="lr-body"><div class="lr-title">Smart Money Concepts (SMC)</div><div class="lr-sub">Order blocks · liquidity · displacement · BOS</div></div><div class="lr-right"><span class="pill pill-red">Pro level</span><span class="chevron">›</span></div></div>
+        </div>
+
+        <div class="sec-hdr"><h2>Best Pairs to Trade</h2></div>
+        <div class="list-card" style="overflow-x:auto">
+          <table class="kv-table" style="margin:0;min-width:400px">
+            <thead><tr><th>Pair</th><th>Best Session</th><th>Volatility</th><th>Spread</th><th>Best For</th></tr></thead>
+            <tbody>
+              <tr><td><strong>EUR/USD</strong></td><td>London / NY</td><td>Medium</td><td>⭐ Lowest</td><td>Beginners</td></tr>
+              <tr><td><strong>GBP/USD</strong></td><td>London</td><td>High</td><td>Low</td><td>Intermediate</td></tr>
+              <tr><td><strong>USD/JPY</strong></td><td>Tokyo / NY</td><td>Medium</td><td>Low</td><td>All levels</td></tr>
+              <tr><td><strong>XAU/USD</strong></td><td>London / NY</td><td>Very High</td><td>Medium</td><td>Advanced</td></tr>
+              <tr><td><strong>GBP/JPY</strong></td><td>London</td><td>Very High</td><td>Medium</td><td>Advanced</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sec-hdr"><h2>Economic Calendar — High-Impact Events</h2></div>
+        <div class="list-card">
+          <div class="list-row"><div class="lr-icon" style="background:rgba(255,59,48,.1)">🔴</div><div class="lr-body"><div class="lr-title">Non-Farm Payrolls (NFP)</div><div class="lr-sub">First Friday of the month · Moves 50–200 pips · Avoid trading 30min before</div></div></div>
+          <div class="list-row"><div class="lr-icon" style="background:rgba(255,59,48,.1)">🔴</div><div class="lr-body"><div class="lr-title">FOMC Interest Rate Decision</div><div class="lr-sub">8× per year · Single biggest USD mover · Close trades beforehand</div></div></div>
+          <div class="list-row"><div class="lr-icon" style="background:rgba(255,149,0,.1)">🟠</div><div class="lr-body"><div class="lr-title">CPI (Consumer Price Index)</div><div class="lr-sub">Monthly · Major inflation indicator · Impacts all USD pairs</div></div></div>
+          <div class="list-row"><div class="lr-icon" style="background:rgba(255,149,0,.1)">🟠</div><div class="lr-body"><div class="lr-title">ECB / BOE Rate Decisions</div><div class="lr-sub">Major EUR and GBP movers respectively</div></div></div>
+          <div class="list-row"><div class="lr-icon" style="background:rgba(48,209,88,.1)">🟢</div><div class="lr-body"><div class="lr-title">GDP Data</div><div class="lr-sub">Quarterly · Medium market impact</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ PAGE: VIDEOS ════ -->
+    <div class="page" id="page-videos">
+      <div class="page-inner">
+        <div class="hero" style="background:linear-gradient(135deg,#1a0000,#3d0a0a,#6b1010)">
+          <div class="hero-eyebrow">Video Lessons</div>
+          <div class="hero-title">Watch & Learn.<br>Under 15 Minutes Each.</div>
+          <div class="hero-body">Hand-picked from the world's best trading educators. Click any card to watch directly here.</div>
+        </div>
+
+        <div class="sec-hdr"><h2>🏆 Start Here — Must Watch</h2><span class="sec-count">2 videos</span></div>
+        <div class="video-grid">
+          <div class="vid-card" onclick="playVideo(this,'dFMFAdVMQT0')">
+            <div class="vc-thumb" style="background:linear-gradient(135deg,#0f2027,#203a43)">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+                <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em">Rayner Teo</div>
+                <div class="vc-play-btn"><svg viewBox="0 0 24 24" fill="#1d1d1f"><polygon points="5,3 19,12 5,21"/></svg></div>
+              </div>
+            </div>
+            <div class="vc-iframe-wrap"></div>
+            <div class="vc-body"><div class="vc-title">Complete Forex Trading Guide — What Nobody Tells Beginners</div><div class="vc-meta"><span>Rayner Teo</span><span class="vc-badge">~13 min</span><span class="vc-badge">Beginner</span></div></div>
+          </div>
+          <div class="vid-card" onclick="playVideo(this,'Uf3N5LLTqCc')">
+            <div class="vc-thumb" style="background:linear-gradient(135deg,#1a0a00,#3d1500)">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+                <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em">No Nonsense Forex</div>
+                <div class="vc-play-btn"><svg viewBox="0 0 24 24" fill="#1d1d1f"><polygon points="5,3 19,12 5,21"/></svg></div>
+              </div>
+            </div>
+            <div class="vc-iframe-wrap"></div>
+            <div class="vc-body"><div class="vc-title">How to Actually Win at Forex — The Honest Truth</div><div class="vc-meta"><span>No Nonsense Forex</span><span class="vc-badge">~12 min</span><span class="vc-badge">Mindset</span></div></div>
+          </div>
+        </div>
+
+        <div class="sec-hdr"><h2>📊 Technical Analysis</h2><span class="sec-count">2 videos</span></div>
+        <div class="video-grid">
+          <div class="vid-card" onclick="playVideo(this,'5Vy2xoAMmk4')">
+            <div class="vc-thumb" style="background:linear-gradient(135deg,#0b1120,#1a2a4a)">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+                <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em">Trading 212</div>
+                <div class="vc-play-btn"><svg viewBox="0 0 24 24" fill="#1d1d1f"><polygon points="5,3 19,12 5,21"/></svg></div>
+              </div>
+            </div>
+            <div class="vc-iframe-wrap"></div>
+            <div class="vc-body"><div class="vc-title">Support & Resistance Masterclass — Draw Levels Like a Pro</div><div class="vc-meta"><span>Trading 212</span><span class="vc-badge">~11 min</span><span class="vc-badge">Technical</span></div></div>
+          </div>
+          <div class="vid-card" onclick="playVideo(this,'eynxyoKgpng')">
+            <div class="vc-thumb" style="background:linear-gradient(135deg,#0f2010,#1a3a1a)">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+                <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em">Rayner Teo</div>
+                <div class="vc-play-btn"><svg viewBox="0 0 24 24" fill="#1d1d1f"><polygon points="5,3 19,12 5,21"/></svg></div>
+              </div>
+            </div>
+            <div class="vc-iframe-wrap"></div>
+            <div class="vc-body"><div class="vc-title">Candlestick Patterns — The Ultimate Guide</div><div class="vc-meta"><span>Rayner Teo</span><span class="vc-badge">~14 min</span><span class="vc-badge">Technical</span></div></div>
+          </div>
+        </div>
+
+        <div class="sec-hdr"><h2>🏦 Smart Money Concepts</h2><span class="sec-count">1 video</span></div>
+        <div class="video-grid">
+          <div class="vid-card" onclick="playVideo(this,'k5CzMZ5YRYI')">
+            <div class="vc-thumb" style="background:linear-gradient(135deg,#080c14,#141c28)">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+                <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em">SMC Explained</div>
+                <div class="vc-play-btn"><svg viewBox="0 0 24 24" fill="#1d1d1f"><polygon points="5,3 19,12 5,21"/></svg></div>
+              </div>
+            </div>
+            <div class="vc-iframe-wrap"></div>
+            <div class="vc-body"><div class="vc-title">Smart Money Concepts — Order Blocks & Liquidity</div><div class="vc-meta"><span>SMC Concepts</span><span class="vc-badge">~15 min</span><span class="vc-badge">Advanced</span></div></div>
+          </div>
+        </div>
+
+        <div class="sec-hdr"><h2>🧠 Risk & Psychology</h2><span class="sec-count">2 videos</span></div>
+        <div class="video-grid">
+          <div class="vid-card" onclick="playVideo(this,'2r2ozM5g6tI')">
+            <div class="vc-thumb" style="background:linear-gradient(135deg,#1a1a2e,#2d1b4e)">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+                <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em">Risk Management</div>
+                <div class="vc-play-btn"><svg viewBox="0 0 24 24" fill="#1d1d1f"><polygon points="5,3 19,12 5,21"/></svg></div>
+              </div>
+            </div>
+            <div class="vc-iframe-wrap"></div>
+            <div class="vc-body"><div class="vc-title">Forex Risk Management — Never Blow Your Account Again</div><div class="vc-meta"><span>The Trading Channel</span><span class="vc-badge">~13 min</span><span class="vc-badge">Risk</span></div></div>
+          </div>
+          <div class="vid-card" onclick="playVideo(this,'YPZ-NpFH8sI')">
+            <div class="vc-thumb" style="background:linear-gradient(135deg,#1a0a1a,#3d1538)">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+                <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em">Adam Khoo</div>
+                <div class="vc-play-btn"><svg viewBox="0 0 24 24" fill="#1d1d1f"><polygon points="5,3 19,12 5,21"/></svg></div>
+              </div>
+            </div>
+            <div class="vc-iframe-wrap"></div>
+            <div class="vc-body"><div class="vc-title">Trading Psychology — Control Your Emotions While Trading</div><div class="vc-meta"><span>Adam Khoo</span><span class="vc-badge">~12 min</span><span class="vc-badge">Psychology</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ PAGE: TOOLS ════ -->
+    <div class="page" id="page-tools">
+      <div class="page-inner">
+        <div class="hero" style="background:linear-gradient(135deg,#1a0800,#3d1a00,#6b3300)">
+          <div class="hero-eyebrow">Trading Tools</div>
+          <div class="hero-title">Calculate Before<br>You Trade.</div>
+          <div class="hero-body">Professional-grade calculators. Use every single one before entering a trade. This is how pros manage risk.</div>
+        </div>
+
+        <div class="sec-hdr"><h2>Calculators</h2></div>
+        <div class="tools-grid">
+          <div class="tool-card" onclick="openCalc('position')"><div class="tc-icon">📐</div><div class="tc-name">Position Size</div><div class="tc-desc">Calculate exact lot size based on your account and risk %</div></div>
+          <div class="tool-card" onclick="openCalc('rr')"><div class="tc-icon">⚖️</div><div class="tc-name">Risk / Reward</div><div class="tc-desc">Is this trade worth taking? Calculate R:R instantly</div></div>
+          <div class="tool-card" onclick="openCalc('pip')"><div class="tc-icon">💱</div><div class="tc-name">Pip Value</div><div class="tc-desc">How much is each pip worth in dollars?</div></div>
+          <div class="tool-card" onclick="openCalc('margin')"><div class="tc-icon">🏦</div><div class="tc-name">Margin Calc</div><div class="tc-desc">Required margin for any trade size</div></div>
+          <div class="tool-card" onclick="openCalc('trade-planner')"><div class="tc-icon">📋</div><div class="tc-name">Trade Planner</div><div class="tc-desc">Full trade plan: entry, SL, TP, lot size, R:R</div></div>
+        </div>
+
+        <div class="sec-hdr"><h2>Quick Reference</h2></div>
+        <div class="list-card" style="overflow-x:auto">
+          <table class="kv-table" style="margin:0;min-width:300px">
+            <tr><td>1 Standard Lot</td><td style="text-align:right;color:var(--text2)">100,000 units</td></tr>
+            <tr><td>1 Mini Lot</td><td style="text-align:right;color:var(--text2)">10,000 units</td></tr>
+            <tr><td>1 Micro Lot</td><td style="text-align:right;color:var(--text2)">1,000 units</td></tr>
+            <tr><td>1 pip EUR/USD (1 standard lot)</td><td style="text-align:right;color:var(--text2)">~$10</td></tr>
+            <tr><td>London Open (GMT)</td><td style="text-align:right;color:var(--text2)">08:00</td></tr>
+            <tr><td>New York Open (GMT)</td><td style="text-align:right;color:var(--text2)">13:00</td></tr>
+            <tr><td>Best overlap window (GMT)</td><td style="text-align:right;color:var(--text2)">13:00–17:00</td></tr>
+            <tr><td><strong>Max risk per trade</strong></td><td style="text-align:right;font-weight:600;color:var(--red)">1–2% of account</td></tr>
+            <tr><td><strong>Minimum R:R ratio</strong></td><td style="text-align:right;font-weight:600;color:var(--green)">1 : 2</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ PAGE: PROGRESS ════ -->
+    <div class="page" id="page-progress">
+      <div class="page-inner">
+        <div class="prog-hero">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <div>
+              <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.07em">Level 3 — Intermediate</div>
+              <div style="font-size:clamp(22px,3vw,32px);font-weight:700;color:#fff;margin-top:4px;letter-spacing:-.5px">1,240 XP</div>
+            </div>
+            <div style="font-size:48px">🎯</div>
+          </div>
+          <div class="xp-bar-bg"><div class="xp-bar-fill" style="width:62%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.45)"><span>1,240 XP</span><span>2,000 XP to Level 4</span></div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card"><div class="sn">12</div><div class="sl">Lessons done</div></div>
+          <div class="stat-card"><div class="sn">5🔥</div><div class="sl">Day streak</div></div>
+          <div class="stat-card"><div class="sn">87%</div><div class="sl">Quiz average</div></div>
+          <div class="stat-card"><div class="sn">7</div><div class="sl">Videos watched</div></div>
+        </div>
+
+        <div class="sec-hdr"><h2>Module Progress</h2></div>
+        <div class="list-card">
+          <div style="padding:18px 20px" id="mod-progress-list"></div>
+        </div>
+
+        <div class="sec-hdr"><h2>Achievements</h2></div>
+        <div class="badge-grid">
+          <div class="badge"><div class="badge-em">🚀</div><div class="badge-name">First Lesson</div></div>
+          <div class="badge"><div class="badge-em">📖</div><div class="badge-name">5 Lessons Done</div></div>
+          <div class="badge"><div class="badge-em">🎯</div><div class="badge-name">Quiz Pro</div></div>
+          <div class="badge"><div class="badge-em">🔥</div><div class="badge-name">5 Day Streak</div></div>
+          <div class="badge locked"><div class="badge-em">💎</div><div class="badge-name">All Modules</div></div>
+          <div class="badge locked"><div class="badge-em">🏆</div><div class="badge-name">Top Trader</div></div>
+          <div class="badge locked"><div class="badge-em">🧠</div><div class="badge-name">Psych Master</div></div>
+          <div class="badge locked"><div class="badge-em">⚡</div><div class="badge-name">SMC Expert</div></div>
+        </div>
+
+        <div class="sec-hdr"><h2>Recommended Next</h2></div>
+        <div class="list-card">
+          <div class="list-row" onclick="openLesson('risk-management')"><div class="lr-icon" style="background:rgba(255,149,0,.1)">⭐</div><div class="lr-body"><div class="lr-title">Risk Management</div><div class="lr-sub">The most critical lesson — do this next</div></div><div class="lr-right"><span class="chevron">›</span></div></div>
+          <div class="list-row" onclick="showPage('strategies')"><div class="lr-icon" style="background:rgba(48,209,88,.1)">📈</div><div class="lr-body"><div class="lr-title">Trend Following Strategy</div><div class="lr-sub">Put your knowledge to work</div></div><div class="lr-right"><span class="chevron">›</span></div></div>
+          <div class="list-row" onclick="openCalc('position')"><div class="lr-icon" style="background:rgba(0,113,227,.1)">📐</div><div class="lr-body"><div class="lr-title">Try the Position Size Calculator</div><div class="lr-sub">Practice calculating lot sizes</div></div><div class="lr-right"><span class="chevron">›</span></div></div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div><!-- /layout -->
+
+<!-- ─── LESSON OVERLAY ─── -->
+<div id="lesson-overlay">
+  <div id="lo-topbar">
+    <button class="lo-back" onclick="closeLesson()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15,18 9,12 15,6"/></svg>
+      Back
+    </button>
+    <span id="lo-breadcrumb"></span>
+    <button id="lo-quiz-trigger" onclick="startCurrentQuiz()">Take Quiz →</button>
+  </div>
+  <div id="lo-body"></div>
+</div>
+
+<!-- ─── CALCULATOR MODAL ─── -->
+<div class="modal-overlay" id="calc-modal" onclick="closeCalc(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title" id="calc-modal-title">Calculator</div>
+      <button class="modal-close" onclick="closeCalcModal()">✕</button>
+    </div>
+    <div id="calc-modal-body"></div>
+  </div>
+</div>
+
+<!-- ─── QUIZ MODAL ─── -->
+<div id="quiz-modal">
+  <div class="quiz-header">
+    <button class="lo-back" onclick="closeQuiz()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15,18 9,12 15,6"/></svg>
+      Exit Quiz
+    </button>
+    <div class="quiz-progress-wrap"><div class="quiz-progress-bar" id="quiz-progress-bar" style="width:0%"></div></div>
+    <span id="quiz-counter" style="font-size:13px;color:var(--text2);flex-shrink:0;margin-left:12px"></span>
+  </div>
+  <div class="quiz-body" id="quiz-body"></div>
+</div>
+
+<!-- ─── TOAST ─── -->
+<div id="toast"></div>
+
+<script>
+// ── NAVIGATION ──
+let currentPage = 'learn';
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sb-item[id]').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const sb = document.getElementById('sb-' + name);
+  if (sb) sb.classList.add('active');
+  const nl = document.getElementById('nl-' + name);
+  if (nl) nl.classList.add('active');
+  currentPage = name;
+  document.getElementById('main').scrollTop = 0;
+  closeMobileNav();
+}
+
+function toggleMobileNav() {
+  document.getElementById('mobile-nav').classList.toggle('open');
+}
+function closeMobileNav() {
+  document.getElementById('mobile-nav').classList.remove('open');
+}
+
+// ── VIDEO ──
+function playVideo(card, id) {
+  const thumb = card.querySelector('.vc-thumb');
+  const wrap = card.querySelector('.vc-iframe-wrap');
+  if (wrap.classList.contains('open')) return;
+  wrap.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>';
+  wrap.classList.add('open');
+  if (thumb) thumb.classList.add('hidden');
+  toast('▶ Loading video...');
+}
+
+// ── LESSONS ──
+let currentLessonQuiz = null;
+
+const LESSONS = {
+  'what-is-forex': {
+    title: 'What is Forex & Why It\'s the Biggest Market on Earth',
+    breadcrumb: 'Module 1 › Lesson 1.1',
+    quiz: 'basics',
+    html: `<div class="ld-callout"><p><strong>The Forex market trades $7.5 trillion every single day.</strong> That's more than all global stock markets combined in a week. You're entering the biggest, most liquid financial market ever created.</p></div>
+<div class="ld-h">What is Forex?</div>
+<div class="ld-p">Foreign Exchange (Forex or FX) is the global marketplace where currencies are bought and sold. Banks, hedge funds, corporations, central banks, and retail traders like you participate 24 hours a day, 5 days a week. When you exchange dollars for euros at an airport — that's forex.</div>
+<div class="ld-h">Who Moves the Market?</div>
+<table class="kv-table"><thead><tr><th>Player</th><th>Volume</th><th>Why They Trade</th></tr></thead><tbody>
+<tr><td>Commercial Banks</td><td>~40%</td><td>Client orders + speculation</td></tr>
+<tr><td>Hedge Funds</td><td>~30%</td><td>Speculation and arbitrage</td></tr>
+<tr><td>Corporations</td><td>~15%</td><td>Hedging international revenues</td></tr>
+<tr><td>Central Banks</td><td>~5%</td><td>Monetary policy intervention</td></tr>
+<tr><td><strong>Retail Traders</strong></td><td>~5%</td><td><strong>Speculation (you)</strong></td></tr>
+</tbody></table>
+<div class="ld-callout green"><p><strong>The retail edge:</strong> You're 5% of volume — you cannot move the market. Your entire job is to follow what the 95% (institutions) are doing. This is the foundation of every profitable strategy in this course.</p></div>
+<div class="ld-h">Why Forex Over Other Markets?</div>
+<ul class="rule-list">
+<li><span class="rule-num">✓</span><span><strong>24/5 access</strong> — trade during Tokyo, London, and New York sessions</span></li>
+<li><span class="rule-num">✓</span><span><strong>Profit both ways</strong> — go long (buy) or short (sell) with equal ease</span></li>
+<li><span class="rule-num">✓</span><span><strong>Extreme liquidity</strong> — enter and exit large positions instantly</span></li>
+<li><span class="rule-num">✓</span><span><strong>Low capital barrier</strong> — can open a real account with $100-$500</span></li>
+<li><span class="rule-num">✓</span><span><strong>Leverage available</strong> — amplify your buying power (used responsibly)</span></li>
+</ul>
+<div class="tip-box"><div class="tip-label">The Honest Truth</div><div class="tip-text">Only 5–10% of retail traders are consistently profitable. The gap is NOT intelligence — it's discipline, proper risk management, and a simple repeatable strategy. By the end of this course, you'll have all three. The market doesn't care about your opinion or your feelings. It only rewards process.</div></div>`
+  },
+  'pairs-pips': {
+    title: 'Currency Pairs, Pips, Lots & Leverage',
+    breadcrumb: 'Module 1 › Lesson 1.2',
+    html: `<div class="ld-h">Currency Pairs — The Building Block</div>
+<div class="ld-p">Every forex trade is a simultaneous purchase of one currency and sale of another. You always trade in pairs. EUR/USD = Euro vs US Dollar.</div>
+<div class="ld-callout"><p><strong>EUR/USD = 1.2345</strong> means 1 Euro buys 1.2345 US Dollars.<br>EUR is the <strong>BASE currency</strong>. USD is the <strong>QUOTE currency</strong>.<br>You're always buying the base and selling the quote, or vice versa.</p></div>
+<div class="ld-h">The Three Categories</div>
+<table class="kv-table"><thead><tr><th>Type</th><th>Examples</th><th>Best For</th></tr></thead><tbody>
+<tr><td><strong>Majors</strong></td><td>EUR/USD, GBP/USD, USD/JPY</td><td>Beginners — tightest spreads, most predictable</td></tr>
+<tr><td><strong>Minors</strong></td><td>EUR/GBP, AUD/CAD, EUR/JPY</td><td>Intermediate traders</td></tr>
+<tr><td><strong>Exotics</strong></td><td>USD/TRY, EUR/ZAR, USD/MXN</td><td>Avoid until advanced — wide spreads, unpredictable</td></tr>
+</tbody></table>
+<div class="ld-h">What is a Pip?</div>
+<div class="ld-p">A pip (percentage in point) is the smallest standard price movement. For most pairs, it's the 4th decimal place.</div>
+<div class="formula">EUR/USD moves 1.2345 → 1.2346 = 1 pip (+0.0001)
+EUR/USD moves 1.2345 → 1.2445 = 100 pips (+0.0100)
+USD/JPY exception: 110.10 → 110.11 = 1 pip (2nd decimal)</div>
+<div class="ld-h">Lot Sizes — How Much You're Trading</div>
+<table class="kv-table"><thead><tr><th>Lot Type</th><th>Units</th><th>~Pip Value (EUR/USD)</th><th>Start Here?</th></tr></thead><tbody>
+<tr><td>Standard</td><td>100,000</td><td>~$10 per pip</td><td>No — too large</td></tr>
+<tr><td>Mini</td><td>10,000</td><td>~$1 per pip</td><td>Maybe</td></tr>
+<tr><td>Micro</td><td>1,000</td><td>~$0.10 per pip</td><td>✓ Start here</td></tr>
+<tr><td>Nano</td><td>100</td><td>~$0.01 per pip</td><td>Demo practice</td></tr>
+</tbody></table>
+<div class="ld-h">Leverage — Power With Responsibility</div>
+<div class="ld-callout red"><p><strong>⚠️ Leverage is the #1 account killer for beginners.</strong> It amplifies both gains AND losses equally. Use it very conservatively until you have a proven track record.</p></div>
+<div class="formula">Example with 1:100 leverage:
+You deposit $100 margin
+You control $10,000 (1 mini lot)
+1 pip move = $1 profit or loss
+20 pip adverse move = $20 loss = 20% of your account</div>
+<div class="tip-box"><div class="tip-label">Golden Rule on Leverage</div><div class="tip-text">Use 1:10 or 1:20 maximum when starting. As a beginner, treat leverage as a way to trade smaller lots, not as a way to get rich faster. The traders who survive are the ones who were humble with leverage early on.</div></div>`
+  },
+  'sessions': {
+    title: 'Market Sessions & When to Trade',
+    breadcrumb: 'Module 1 › Lesson 1.3',
+    html: `<div class="ld-callout"><p><strong>Timing is everything in forex.</strong> Trading during the wrong session is like fishing with an empty pond. Know when the big fish are feeding.</p></div>
+<div class="ld-h">The Three Major Sessions</div>
+<table class="kv-table"><thead><tr><th>Session</th><th>GMT Open</th><th>GMT Close</th><th>Best Pairs</th><th>Character</th></tr></thead><tbody>
+<tr><td>🇯🇵 Tokyo</td><td>00:00</td><td>09:00</td><td>JPY, AUD pairs</td><td>Quieter, range-bound</td></tr>
+<tr><td>🇬🇧 London</td><td>08:00</td><td>17:00</td><td>EUR, GBP pairs</td><td>High volatility, trend-setting</td></tr>
+<tr><td>🇺🇸 New York</td><td>13:00</td><td>22:00</td><td>All USD pairs</td><td>High volume, confirms/reverses London</td></tr>
+</tbody></table>
+<div class="ld-callout green"><p><strong>🔥 The Golden Window: 13:00–17:00 GMT</strong><br>London and New York overlap simultaneously. This generates ~70% of all daily volume. Most professional setups, breakouts, and major moves happen HERE. This is your prime hunting window.</p></div>
+<div class="ld-h">The ICT Killzones</div>
+<div class="ld-p">ICT (Inner Circle Trader) identified specific windows within sessions when institutions place the majority of their orders:</div>
+<table class="kv-table"><thead><tr><th>Killzone</th><th>GMT Time</th><th>What Happens</th></tr></thead><tbody>
+<tr><td>London Open KZ</td><td>08:00–11:00</td><td>Institutions set the daily direction</td></tr>
+<tr><td>New York Open KZ</td><td>13:00–15:00</td><td>Highest volume, sharpest moves</td></tr>
+<tr><td>London Close KZ</td><td>16:00–17:00</td><td>Reversals and position squaring common</td></tr>
+</tbody></table>
+<div class="ld-h">When to AVOID Trading</div>
+<ul class="rule-list">
+<li><span class="rule-num">✗</span><span><strong>17:00–07:00 GMT</strong> — low volume, erratic price, high spread costs</span></li>
+<li><span class="rule-num">✗</span><span><strong>30 minutes before/after major news</strong> — NFP, FOMC, CPI cause irrational spikes</span></li>
+<li><span class="rule-num">✗</span><span><strong>Fridays after 17:00 GMT</strong> — position squaring causes fake moves</span></li>
+</ul>
+<div class="tip-box"><div class="tip-label">Daily Routine</div><div class="tip-text">7:30 GMT: Analyze charts, draw your S/R levels, identify setups. 8:00 GMT: Watch London open for entries. 13:00 GMT: New York open — highest probability entries. 17:00 GMT: Close your charts if you haven't already. Discipline = only trading when the edge exists.</div></div>`
+  },
+  'price-action': {
+    title: 'Price Action & Market Structure',
+    breadcrumb: 'Module 2 › Lesson 2.1',
+    quiz: 'structure',
+    html: `<div class="ld-callout"><p><strong>Price Action is the root of all edge.</strong> Every indicator is derived from price. Learn to read price itself — before you read anything else.</p></div>
+<div class="ld-h">The Three Market Phases</div>
+<table class="kv-table"><thead><tr><th>Phase</th><th>Structure</th><th>Your Action</th></tr></thead><tbody>
+<tr><td>📈 Uptrend</td><td>Higher Highs + Higher Lows</td><td>ONLY buy pullbacks to Higher Low levels</td></tr>
+<tr><td>📉 Downtrend</td><td>Lower Highs + Lower Lows</td><td>ONLY sell rallies to Lower High levels</td></tr>
+<tr><td>➡️ Range</td><td>Price oscillates between two levels</td><td>Buy support, sell resistance OR wait for breakout</td></tr>
+</tbody></table>
+<div class="chart-box">
+<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" style="max-height:180px">
+<text x="16" y="18" fill="#aeaeb2" font-size="11" font-family="sans-serif" font-weight="600">UPTREND — Higher Highs + Higher Lows</text>
+<polyline points="20,148 65,124 100,136 145,96 182,110 228,70 262,84 308,50 342,64 388,34 420,46" fill="none" stroke="#30d158" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="145" cy="96" r="5" fill="#30d158"/><text x="150" y="88" fill="#30d158" font-size="10" font-family="sans-serif" font-weight="700">HH</text>
+<circle cx="228" cy="70" r="5" fill="#30d158"/><text x="233" y="62" fill="#30d158" font-size="10" font-family="sans-serif" font-weight="700">HH</text>
+<circle cx="308" cy="50" r="5" fill="#30d158"/><text x="313" y="42" fill="#30d158" font-size="10" font-family="sans-serif" font-weight="700">HH</text>
+<circle cx="100" cy="136" r="5" fill="#0071e3"/><text x="72" y="162" fill="#0071e3" font-size="10" font-family="sans-serif" font-weight="700">HL</text>
+<circle cx="182" cy="110" r="5" fill="#0071e3"/><text x="154" y="130" fill="#0071e3" font-size="10" font-family="sans-serif" font-weight="700">HL</text>
+<circle cx="262" cy="84" r="5" fill="#0071e3"/><text x="234" y="104" fill="#0071e3" font-size="10" font-family="sans-serif" font-weight="700">HL</text>
+</svg>
+</div>
+<div class="ld-h">Break of Structure (BOS)</div>
+<div class="ld-p">When a significant swing high or low is broken with momentum, the market structure changes. A BOS in an uptrend (breaking a prior high) confirms the trend is continuing and gives a high-probability entry signal.</div>
+<div class="ld-callout green"><p><strong>Change of Character (CHOCH):</strong> When the market breaks the OPPOSITE structure level (e.g., breaks a Higher Low in an uptrend), this signals a potential trend reversal. This is your cue to stop buying and wait for confirmation of a new direction.</p></div>
+<div class="ld-h">Multi-Timeframe Analysis</div>
+<table class="kv-table"><thead><tr><th>Timeframe</th><th>Purpose</th><th>Action</th></tr></thead><tbody>
+<tr><td>Daily (D1)</td><td>Major trend direction</td><td>Identify: bullish or bearish?</td></tr>
+<tr><td>H4</td><td>Swing structure + key levels</td><td>Find zones, draw S/R</td></tr>
+<tr><td>H1 / M30</td><td>Entry setup</td><td>Find candlestick confirmation</td></tr>
+</tbody></table>
+<div class="tip-box"><div class="tip-label">The Top-Down Rule</div><div class="tip-text">ALWAYS start your analysis from the Daily chart and work down. If the Daily is bearish but you're buying on the M15, you're fighting the main trend. The higher timeframe always wins in the long run. One trade against the Daily trend that wins teaches you a bad habit. One trade with the Daily trend that loses still kept your risk management intact.</div></div>`
+  },
+  'support-resistance': {
+    title: 'Support & Resistance — The Most Powerful Zones',
+    breadcrumb: 'Module 2 › Lesson 2.2',
+    html: `<div class="ld-callout"><p><strong>Support and Resistance levels are where institutional orders are placed.</strong> Banks pre-set limit orders at these levels. When you learn to find them, you're essentially front-running professional money.</p></div>
+<div class="ld-h">Support</div>
+<div class="ld-p">A price floor — a level the market has bounced UP from previously. Institutional buy orders are waiting here. When price returns, those orders fill, causing price to bounce upward again.</div>
+<div class="ld-h">Resistance</div>
+<div class="ld-p">A price ceiling — a level the market has reversed DOWN from previously. Institutional sell orders sit here. When price approaches, sellers overwhelm buyers, pushing price back down.</div>
+<div class="chart-box">
+<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" style="max-height:180px">
+<line x1="20" y1="36" x2="580" y2="36" stroke="rgba(255,59,48,.65)" stroke-width="1.5" stroke-dasharray="7,5"/>
+<text x="20" y="27" fill="rgba(255,59,48,.85)" font-size="10" font-family="sans-serif" font-weight="600">RESISTANCE ZONE</text>
+<line x1="20" y1="148" x2="580" y2="148" stroke="rgba(48,209,88,.65)" stroke-width="1.5" stroke-dasharray="7,5"/>
+<text x="20" y="170" fill="rgba(48,209,88,.85)" font-size="10" font-family="sans-serif" font-weight="600">SUPPORT ZONE</text>
+<polyline points="20,112 65,90 100,128 145,56 185,118 225,44 268,88 308,48 350,102 390,40 430,82 470,148 510,60 550,40" fill="none" stroke="rgba(0,0,0,.65)" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="145" y1="56" x2="145" y2="36" stroke="rgba(255,59,48,.7)" stroke-width="1.5"/>
+<line x1="225" y1="44" x2="225" y2="36" stroke="rgba(255,59,48,.7)" stroke-width="1.5"/>
+<line x1="308" y1="48" x2="308" y2="36" stroke="rgba(255,59,48,.7)" stroke-width="1.5"/>
+</svg>
+</div>
+<div class="ld-h">How to Find High-Quality Levels</div>
+<ul class="rule-list">
+<li><span class="rule-num">1</span><span><strong>Multiple touches:</strong> A level touched 3+ times is significantly stronger than one touched once. More tests = more orders waiting there.</span></li>
+<li><span class="rule-num">2</span><span><strong>Higher timeframe:</strong> Daily and Weekly S/R zones are more powerful than H1 or M15 levels. Always identify these first.</span></li>
+<li><span class="rule-num">3</span><span><strong>Flip zones:</strong> Old resistance becomes new support after a decisive breakout (and vice versa). These "flip" zones are extremely high-probability entry points.</span></li>
+<li><span class="rule-num">4</span><span><strong>Round numbers:</strong> 1.2000, 1.2500, 1.3000 — banks cluster orders at psychological round numbers. Always mark these on your chart.</span></li>
+</ul>
+<div class="ld-callout green"><p><strong>The Flip Zone Entry:</strong> When resistance is broken convincingly, wait for price to retrace back to that former resistance level. It now acts as support. Enter long there with stop below the level. This is one of the highest-probability setups in trading.</p></div>
+<div class="tip-box"><div class="tip-label">S/R is a Zone, Not a Line</div><div class="tip-text">Don't draw single thin lines — draw zones (rectangles). Price often "wicks" slightly past a level before respecting it. A 10-20 pip zone around major levels gives you realistic entry space and prevents getting stopped out by normal noise.</div></div>`
+  },
+  'candlesticks': {
+    title: 'Candlestick Patterns That Actually Matter',
+    breadcrumb: 'Module 2 › Lesson 2.3',
+    quiz: 'candles',
+    html: `<div class="ld-callout"><p><strong>Don't memorize 50 patterns.</strong> Learn these 6 high-probability ones and you'll outperform traders who spent months memorizing obscure formations.</p></div>
+<div class="ld-h">Anatomy of a Candle</div>
+<div class="chart-box">
+<svg viewBox="0 0 500 130" xmlns="http://www.w3.org/2000/svg" style="max-height:130px">
+<line x1="90" y1="10" x2="90" y2="120" stroke="#30d158" stroke-width="2"/>
+<rect x="78" y="42" width="24" height="50" rx="3" fill="#30d158"/>
+<text x="130" y="16" fill="#6e6e73" font-size="12" font-family="sans-serif">← High (top of wick)</text>
+<text x="130" y="50" fill="#1d1d1f" font-size="12" font-family="sans-serif">← Close</text>
+<text x="130" y="88" fill="#1d1d1f" font-size="12" font-family="sans-serif">← Open</text>
+<text x="130" y="118" fill="#6e6e73" font-size="12" font-family="sans-serif">← Low (bottom of wick)</text>
+<text x="78" y="100" fill="#fff" font-size="9" font-family="sans-serif" font-weight="700" text-anchor="middle">BULL</text>
+<line x1="250" y1="10" x2="250" y2="120" stroke="#ff3b30" stroke-width="2"/>
+<rect x="238" y="38" width="24" height="52" rx="3" fill="#ff3b30"/>
+<text x="285" y="16" fill="#6e6e73" font-size="12" font-family="sans-serif">← High</text>
+<text x="285" y="46" fill="#1d1d1f" font-size="12" font-family="sans-serif">← Open (bears opened here)</text>
+<text x="285" y="86" fill="#1d1d1f" font-size="12" font-family="sans-serif">← Close (closed lower)</text>
+<text x="285" y="118" fill="#6e6e73" font-size="12" font-family="sans-serif">← Low</text>
+</svg>
+</div>
+<div class="ld-h">The 6 Patterns You Must Know</div>
+<table class="kv-table"><thead><tr><th>Pattern</th><th>Signal</th><th>What It Tells You</th><th>Reliability</th></tr></thead><tbody>
+<tr><td>🔨 Hammer</td><td>Bullish reversal</td><td>Strong rejection of lower prices — buyers stepped in hard</td><td>High at support</td></tr>
+<tr><td>⭐ Shooting Star</td><td>Bearish reversal</td><td>Strong rejection of higher prices — sellers dominated</td><td>High at resistance</td></tr>
+<tr><td>📗 Bullish Engulfing</td><td>Strong BUY</td><td>Green candle completely engulfs prior red — buyers took full control</td><td>Very high</td></tr>
+<tr><td>📕 Bearish Engulfing</td><td>Strong SELL</td><td>Red candle completely engulfs prior green — sellers took full control</td><td>Very high</td></tr>
+<tr><td>📌 Pin Bar</td><td>Reversal</td><td>Long wick showing extreme rejection of a price level</td><td>High at key levels</td></tr>
+<tr><td>➕ Doji</td><td>Indecision</td><td>Bulls and bears in equilibrium — wait for next candle to decide</td><td>Moderate</td></tr>
+</tbody></table>
+<div class="ld-callout orange"><p><strong>⚠️ Critical rule:</strong> A candlestick pattern is ONLY valid when it forms at a significant price level — support, resistance, order block, or Fibonacci zone. A hammer in the middle of nowhere is meaningless noise. Context is everything.</p></div>
+<div class="tip-box"><div class="tip-label">The Triple Confirmation Setup</div><div class="tip-text">Key level (S/R or Fibonacci 61.8%) + Pin bar/Engulfing + RSI below 35 = one of the strongest buy signals in forex. These three confirmations together eliminate 80%+ of false signals. Waiting for all three means fewer trades but significantly higher win rate.</div></div>`
+  },
+  'indicators': {
+    title: 'The 5 Indicators Every Profitable Trader Uses',
+    breadcrumb: 'Module 3 › Lesson 3.1',
+    quiz: 'indicators',
+    html: `<div class="ld-callout red"><p><strong>Warning:</strong> Most losing traders have 8+ indicators on their charts. The noise creates paralysis and conflicting signals. Use maximum 2-3 indicators. Less is always more.</p></div>
+<div class="ld-h">1. EMA (Exponential Moving Average)</div>
+<div class="ld-p">A moving average that weights recent price more heavily. Responds faster to current price action. Key levels: EMA 20 (short-term), EMA 50 (medium), EMA 200 (long-term trend).</div>
+<div class="ld-callout green"><p><strong>How to use:</strong> Price above EMA 200 = overall bullish bias. Price below = bearish. Golden Cross (EMA 50 crosses above EMA 200) is a strong long-term buy signal. Price bouncing off EMA 20 in a trend = entry zone.</p></div>
+<div class="ld-h">2. RSI (Relative Strength Index)</div>
+<div class="ld-p">Oscillator from 0-100. Measures momentum. The most useful indicator for confirming overbought/oversold conditions.</div>
+<div class="formula">RSI > 70 → Overbought → Look for SELL setups near resistance
+RSI < 30 → Oversold  → Look for BUY setups near support
+RSI divergence → Price makes new high but RSI doesn't → reversal warning</div>
+<div class="ld-h">3. MACD (Moving Average Convergence Divergence)</div>
+<div class="ld-p">Two EMAs and a signal line. When MACD line crosses above signal line = bullish momentum. Crossing below = bearish. Histogram shows the strength of the momentum. Most powerful when used to confirm trend direction.</div>
+<div class="ld-h">4. Bollinger Bands</div>
+<div class="ld-p">Three bands: EMA 20 center, plus upper and lower bands at 2 standard deviations. Key uses: when bands squeeze tight together, a large breakout move is coming (direction TBD). When price touches the lower band in an uptrend = potential buy. Price at the upper band in a downtrend = potential sell.</div>
+<div class="ld-h">5. Fibonacci Retracement</div>
+<div class="ld-p">Draw from a swing low to swing high (in uptrend). Key levels: 38.2%, 50%, 61.8% ("the golden ratio"). In a strong uptrend, price often retraces to the 50% or 61.8% level before continuing higher — these are prime entry zones.</div>
+<div class="tip-box"><div class="tip-label">The Optimal Setup</div><div class="tip-text">Price at 61.8% Fibonacci retracement level + RSI between 30-40 + Bullish Pin Bar candle = one of the most powerful buy setups in all of forex. Use EMA 200 to confirm you're trading in the right direction. Three confirming signals filter out the vast majority of false entries.</div></div>`
+  },
+  'risk-management': {
+    title: 'Risk Management — The Lesson That Keeps You Alive',
+    breadcrumb: 'Module 4 › Lesson 4.1 ⭐',
+    quiz: 'risk',
+    html: `<div class="ld-callout red"><p><strong>This is the single most important lesson in this entire course.</strong> You can have the best strategy in the world and still go broke without this. Most traders who fail do so not because of bad entries — but because of catastrophic risk management.</p></div>
+<div class="ld-h">The 1-2% Rule</div>
+<div class="ld-p">Never risk more than 1-2% of your total account balance on any single trade. This is the law. Not a guideline.</div>
+<div class="formula">Account Balance: $1,000
+Max risk per trade (1%): $10
+Stop loss: 20 pips away
+Pip value (micro lot): $0.10 per pip
+Position size = $10 ÷ (20 × $0.10) = 5 micro lots (0.05 lot)</div>
+<div class="ld-callout green"><p><strong>Why 1-2% works mathematically:</strong> At 1% risk, you need to lose 100 consecutive trades to wipe your account. At 10% risk, you're done in 10 bad trades. Losing streaks of 10-15 trades are NORMAL, even with good strategies. The 1% rule is the only reason professionals survive them.</p></div>
+<div class="ld-h">The Risk:Reward Ratio</div>
+<div class="ld-p">For every $1 risked, target at least $2 in profit. This is a 1:2 R:R ratio. Here's the math that should excite you:</div>
+<div class="formula">Strategy with 1:2 R:R, $20 risk per trade:
+
+Win 4 out of 10 trades (40% win rate):
+Wins:   4 × $40 = +$160
+Losses: 6 × $20 = -$120
+Net profit: +$40 ✓
+
+Even with only 40% win rate, you're profitable.
+At 50% win rate with 1:2 R:R, you double your money.</div>
+<div class="ld-h">Stop Loss Placement</div>
+<table class="kv-table"><thead><tr><th>Method</th><th>Where to Place SL</th><th>Best For</th></tr></thead><tbody>
+<tr><td>Structure-based</td><td>Just beyond the last swing high/low</td><td>All strategies — most reliable</td></tr>
+<tr><td>ATR-based</td><td>1.0–1.5× ATR (Average True Range) from entry</td><td>Volatile pairs like GBP/JPY</td></tr>
+<tr><td>Key level-based</td><td>Just beyond a clear S/R level</td><td>S/R trading strategies</td></tr>
+</tbody></table>
+<div class="ld-callout red"><p><strong>NEVER move your stop loss against the trade.</strong> Moving your SL further away when price moves against you turns a calculated risk into unlimited risk. This single habit is what separates amateur traders from professionals.</p></div>
+<div class="ld-h">Daily Loss Limit</div>
+<div class="ld-p">Set a maximum daily drawdown: if you lose 3% in one day, stop trading for that day. No exceptions. Bad trading days come from letting one loss spiral into a revenge-trading spiral.</div>
+<div class="tip-box"><div class="tip-label">The Compounding Reality</div><div class="tip-text">1% risk. 1:2 R:R. 50% win rate. Consistent execution for 12 months = account approximately triples. No magic, no gambling — just math working in your favor. The traders who get rich in forex are not the ones who take huge risks. They are the ones who protect their capital religiously and let compounding do the work.</div></div>`
+  },
+  'trend-following': {
+    title: 'Trend Following — Trade WITH the Market',
+    breadcrumb: 'Module 5 › Lesson 5.1',
+    quiz: 'trend',
+    html: `<div class="ld-callout"><p><strong>"The trend is your friend until it ends."</strong> This is not a cliché — it's the mathematical foundation of why systematic trend following has outperformed every other approach over the long run.</p></div>
+<div class="ld-h">The Core Principle</div>
+<div class="ld-p">Markets trend for a reason. When institutions are buying (or selling) a currency over weeks or months, price moves directionally. Your job is to identify this directional bias and only trade in that direction. Fighting the trend is expensive.</div>
+<div class="ld-h">Multi-Timeframe Trend Analysis</div>
+<table class="kv-table"><thead><tr><th>Timeframe</th><th>Role</th><th>What to Identify</th></tr></thead><tbody>
+<tr><td>Daily (D1)</td><td>Macro trend</td><td>Overall direction — bullish or bearish?</td></tr>
+<tr><td>H4</td><td>Entry structure</td><td>Where are the key pullback levels?</td></tr>
+<tr><td>H1 / M30</td><td>Entry trigger</td><td>What's the candlestick signal at the level?</td></tr>
+</tbody></table>
+<div class="ld-h">The Pullback Entry Method</div>
+<div class="ld-p">In an uptrend, never buy at the top of a wave. Wait for price to pull back to a key level (EMA 20, EMA 50, key support, Fibonacci 50-61.8%), then enter when buyers show their hand again.</div>
+<div class="chart-box">
+<svg viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg" style="max-height:160px">
+<polyline points="20,138 65,114 100,124 148,88 178,100 225,62 256,74 302,44 335,56 380,28 412,40 452,20 490,30" fill="none" stroke="#30d158" stroke-width="2.5" stroke-linecap="round"/>
+<polyline points="20,144 70,128 125,112 180,94 235,76 292,58 348,42 406,28 462,18" fill="none" stroke="#0071e3" stroke-width="1.5" stroke-dasharray="5,4"/>
+<polygon points="100,116 109,130 91,130" fill="#0071e3" opacity=".9"/>
+<polygon points="178,92 187,106 169,106" fill="#0071e3" opacity=".9"/>
+<polygon points="256,66 265,80 247,80" fill="#0071e3" opacity=".9"/>
+<text x="100" y="148" fill="rgba(0,113,227,.8)" font-size="10" font-family="sans-serif">BUY</text>
+<text x="178" y="122" fill="rgba(0,113,227,.8)" font-size="10" font-family="sans-serif">BUY</text>
+<text x="256" y="96" fill="rgba(0,113,227,.8)" font-size="10" font-family="sans-serif">BUY</text>
+<text x="375" y="148" fill="rgba(0,113,227,.6)" font-size="10" font-family="sans-serif">— EMA 20 (buy on touch)</text>
+</svg>
+</div>
+<div class="ld-h">Complete Entry Checklist</div>
+<ul class="rule-list">
+<li><span class="rule-num">1</span><span>D1 chart shows clear uptrend (HH + HL structure visible)</span></li>
+<li><span class="rule-num">2</span><span>Price pulls back to EMA 20/50 or a key horizontal support level</span></li>
+<li><span class="rule-num">3</span><span>Bullish confirmation candle forms at the level (pin bar, engulfing, hammer)</span></li>
+<li><span class="rule-num">4</span><span>Stop loss placed below the pullback low (beyond the level)</span></li>
+<li><span class="rule-num">5</span><span>Take profit at next significant resistance level · R:R ≥ 1:2</span></li>
+</ul>
+<div class="tip-box"><div class="tip-label">The Patience Principle</div><div class="tip-text">The biggest mistake trend followers make is entering too early — chasing price instead of waiting for the pullback. If you miss a setup, the market will give you another one. There is ALWAYS another trade. Missing a winner is free. Entering a bad trade costs money. Wait for the pullback. Always.</div></div>`
+  },
+  'smc': {
+    title: 'Smart Money Concepts — Trade Like Institutions',
+    breadcrumb: 'Module 5 › Lesson 5.3 🔥',
+    html: `<div class="ld-callout"><p><strong>Banks and institutions move this market.</strong> SMC is about reading their footprints — seeing exactly where they placed orders, what liquidity they're hunting, and how to position yourself alongside them, not against them.</p></div>
+<div class="ld-h">Core SMC Concepts</div>
+<table class="kv-table"><thead><tr><th>Concept</th><th>Definition</th><th>How to Use It</th></tr></thead><tbody>
+<tr><td><strong>Order Block (OB)</strong></td><td>The last bearish candle before a strong bullish displacement</td><td>Price often returns to this zone — it's your entry</td></tr>
+<tr><td><strong>Liquidity</strong></td><td>Clusters of stop losses above swing highs / below swing lows</td><td>Expect price to sweep these before reversing</td></tr>
+<tr><td><strong>BOS</strong></td><td>Break of Structure — prior high/low is broken</td><td>Confirms trend continuation direction</td></tr>
+<tr><td><strong>CHOCH</strong></td><td>Change of Character — opposite structure broken</td><td>First warning of trend reversal</td></tr>
+<tr><td><strong>Displacement</strong></td><td>Strong, impulsive candle showing institutional entry</td><td>Marks the start of a real move</td></tr>
+<tr><td><strong>Fair Value Gap (FVG)</strong></td><td>Three-candle pattern leaving an unfilled gap</td><td>Price often returns to fill it — entry zone</td></tr>
+</tbody></table>
+<div class="ld-h">The SMC Trade Setup Step by Step</div>
+<ul class="rule-list">
+<li><span class="rule-num">1</span><span><strong>Daily bias:</strong> Is the institutional flow bullish or bearish on D1/H4? Structure tells you.</span></li>
+<li><span class="rule-num">2</span><span><strong>Mark liquidity:</strong> Where are stop losses clustering? Above swing highs and below swing lows.</span></li>
+<li><span class="rule-num">3</span><span><strong>Wait for the sweep:</strong> Price grabs the stops (liquidity), then reverses sharply with displacement.</span></li>
+<li><span class="rule-num">4</span><span><strong>Find the order block:</strong> The last opposing candle before the displacement move began.</span></li>
+<li><span class="rule-num">5</span><span><strong>Enter at OB mitigation:</strong> When price returns to the order block zone — enter with stop beyond it.</span></li>
+</ul>
+<div class="ld-callout green"><p><strong>The institutional logic:</strong> Banks need to fill orders worth billions. They can't just click "buy" — they need someone to sell to. So they push price DOWN first (below stop losses) to create selling pressure, then fill their MASSIVE buy orders against those stops. Price then reverses violently upward. This is not manipulation — it's how large-scale order execution works.</p></div>
+<div class="tip-box"><div class="tip-label">SMC Changes Everything</div><div class="tip-text">Once you understand SMC, you'll never again get stopped out and wonder why. You'll SEE the liquidity grab coming, wait for it, and enter at the exact reversal point. The stop hunt that used to cost you money becomes your entry signal. Most retail traders trade patterns. SMC traders trade institutional order flow — and that's a completely different, far more profitable game.</div></div>`
+  },
+  'psychology': {
+    title: 'The Psychology of a Profitable Trader',
+    breadcrumb: 'Module 6 › Lesson 6.1 🧠',
+    quiz: 'psych',
+    html: `<div class="ld-callout"><p><strong>You can have a perfect strategy and still lose everything.</strong> The market is designed to test your emotions on every single trade. The 5% who consistently profit are not smarter — they have mastered the psychological game.</p></div>
+<div class="ld-h">The 5 Psychological Traps</div>
+<table class="kv-table"><thead><tr><th>Trap</th><th>What It Looks Like</th><th>The Fix</th></tr></thead><tbody>
+<tr><td>😱 FOMO</td><td>Entering after price has already moved significantly</td><td>Accept the missed trade. There's ALWAYS another setup.</td></tr>
+<tr><td>😤 Revenge Trading</td><td>Immediately doubling size after a loss to "get it back"</td><td>Hard rule: stop trading after 2 consecutive losses today.</td></tr>
+<tr><td>🤑 Greed</td><td>Moving take profit higher mid-trade, not closing winners</td><td>Set your TP before entry. Let the original plan execute.</td></tr>
+<tr><td>😨 Fear</td><td>Closing profitable trades 30% of the way to target</td><td>Trail your stop loss and trust your analysis.</td></tr>
+<tr><td>🎲 Overconfidence</td><td>Increasing risk size after a winning streak</td><td>1-2% risk applies always. Win streaks end — be ready.</td></tr>
+</tbody></table>
+<div class="ld-h">The Trading Journal — Your Most Powerful Tool</div>
+<div class="ld-p">After every single trade — whether it wins or loses — write these four things:</div>
+<ul class="rule-list">
+<li><span class="rule-num">📝</span><span><strong>Why did I enter?</strong> Was it in my plan or did I deviate?</span></li>
+<li><span class="rule-num">📊</span><span><strong>Did I follow my rules?</strong> Position size, entry criteria, stop placement?</span></li>
+<li><span class="rule-num">💭</span><span><strong>How did I feel?</strong> Was I calm or anxious? Did emotion influence the decision?</span></li>
+<li><span class="rule-num">📈</span><span><strong>What would I do differently?</strong> One improvement per trade.</span></li>
+</ul>
+<div class="ld-callout green"><p><strong>The professional secret:</strong> Profitable traders don't care about individual trades. They think in terms of the next 100 trades. They know that if they execute their rules for 100 trades, the math works in their favor. A single loss — even a large one — is just data, not a crisis. This detachment from individual outcomes is what separates professionals from amateurs.</p></div>
+<div class="ld-h">Building Your Trading Routine</div>
+<table class="kv-table"><thead><tr><th>Time</th><th>Action</th></tr></thead><tbody>
+<tr><td>Before session</td><td>Review daily chart, mark key levels, identify setups to watch</td></tr>
+<tr><td>During session</td><td>Wait patiently. Only enter if all checklist criteria are met.</td></tr>
+<tr><td>After session</td><td>Journal every trade. Review what you did right and wrong.</td></tr>
+<tr><td>Weekly</td><td>Review all journal entries. Find patterns in mistakes. Improve one thing.</td></tr>
+</tbody></table>
+<div class="tip-box"><div class="tip-label">The Most Profitable Mindset</div><div class="tip-text">The market owes you nothing. Every trade is independent of the last. Your edge only reveals itself across hundreds of trades — not on any single one. A loss following your rules is a success. A win from breaking your rules is a failure. When you genuinely internalize this, you become unbreakable. The market cannot emotionally manipulate a trader who doesn't attach their identity to any individual outcome.</div></div>`
+  },
+  'breakout': {
+    title: 'Breakout Strategy — Catch the Explosive Move',
+    breadcrumb: 'Module 5 › Lesson 5.2',
+    html: `<div class="ld-callout"><p><strong>Markets consolidate ~70% of the time.</strong> Breakout strategies are designed to capture the explosive 30% — the moments when price escapes from its range and trends powerfully in one direction.</p></div>
+<div class="ld-h">How Breakouts Work</div>
+<div class="ld-p">Price consolidates between a support and resistance level as buyers and sellers reach temporary equilibrium. Volume decreases. Then one side gains enough dominance to push price through the boundary — and the losing side's stop losses fuel the initial surge.</div>
+<div class="ld-h">Entry Rules — The Retest Method</div>
+<ul class="rule-list">
+<li><span class="rule-num">1</span><span>Identify clear consolidation: at least 10 candles ranging between well-defined S/R levels</span></li>
+<li><span class="rule-num">2</span><span>Wait for a candle to CLOSE beyond resistance/support (a wick doesn't count)</span></li>
+<li><span class="rule-num">3</span><span>Wait for price to RETEST the broken level from the other side — this is your entry point</span></li>
+<li><span class="rule-num">4</span><span>Stop loss: just inside the range. Take profit: project the range height forward from the breakout.</span></li>
+</ul>
+<div class="ld-callout orange"><p><strong>⚠️ Fakeout warning:</strong> Price briefly breaks out, then immediately reverses back inside. This is extremely common. The retest method filters out ~80% of fakeouts by waiting for price to confirm the new support/resistance. Never enter the instant price crosses — always wait for the retest.</p></div>
+<div class="ld-h">The Best Breakout Times</div>
+<table class="kv-table"><thead><tr><th>Trigger</th><th>Why It Works</th></tr></thead><tbody>
+<tr><td>London Open (08:00 GMT)</td><td>Institutional order placement creates fuel for breakouts</td></tr>
+<tr><td>New York Open (13:00 GMT)</td><td>Highest daily volume — clean, powerful moves</td></tr>
+<tr><td>After major news events</td><td>NFP, FOMC, CPI create massive directional momentum</td></tr>
+<tr><td>After Bollinger Band squeeze</td><td>Low volatility consolidation always precedes a breakout</td></tr>
+</tbody></table>
+<div class="tip-box"><div class="tip-label">Breakout Pro Tip</div><div class="tip-text">The best breakouts happen when the consolidation has been building for a long time (days or weeks on higher timeframes). The longer the coil, the more explosive the spring. A 3-week consolidation on the Daily chart breaking out is worth far more than a 2-hour range on M15. Trade the higher timeframe setups.</div></div>`
+  }
+};
+
+function openLesson(id) {
+  const l = LESSONS[id];
+  if (!l) { toast('Lesson coming soon!'); return; }
+  currentLessonQuiz = l.quiz || null;
+  document.getElementById('lo-breadcrumb').textContent = l.breadcrumb || '';
+  document.getElementById('lo-body').innerHTML = '<div class="ld-title">' + l.title + '</div>' + l.html;
+  document.getElementById('lo-body').scrollTop = 0;
+  const qt = document.getElementById('lo-quiz-trigger');
+  if (l.quiz) { qt.classList.add('visible'); } else { qt.classList.remove('visible'); }
+  document.getElementById('lesson-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLesson() {
+  document.getElementById('lesson-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function startCurrentQuiz() {
+  if (currentLessonQuiz) startQuiz(currentLessonQuiz);
+}
+
+// ── CALCULATORS ──
+const CALC_DEFS = {
+  position: {
+    title: 'Position Size Calculator',
+    html: `<div class="calc-field"><label class="calc-label">Account Balance ($)</label><input class="calc-input" id="c-acc" type="number" placeholder="1000" value="1000"></div>
+<div class="calc-field"><label class="calc-label">Risk % per trade</label><input class="calc-input" id="c-risk" type="number" placeholder="1" value="1" min="0.1" max="5"></div>
+<div class="calc-field"><label class="calc-label">Stop Loss (pips)</label><input class="calc-input" id="c-sl" type="number" placeholder="20"></div>
+<div class="calc-field"><label class="calc-label">Pair</label><select class="calc-select" id="c-pair"><option value="10">EUR/USD / GBP/USD</option><option value="9">USD/JPY (~$9/pip)</option><option value="10">AUD/USD / NZD/USD</option></select></div>
+<button class="btn btn-primary btn-block" style="margin-top:4px" onclick="calcPosition()">Calculate Position Size</button>
+<div id="c-result" style="margin-top:14px"></div>`
+  },
+  rr: {
+    title: 'Risk/Reward Calculator',
+    html: `<div class="calc-grid">
+<div class="calc-field"><label class="calc-label">Entry Price</label><input class="calc-input" id="rr-e" type="number" placeholder="1.2345"></div>
+<div class="calc-field"><label class="calc-label">Stop Loss</label><input class="calc-input" id="rr-sl" type="number" placeholder="1.2300"></div>
+<div class="calc-field"><label class="calc-label">Take Profit</label><input class="calc-input" id="rr-tp" type="number" placeholder="1.2450"></div>
+<div class="calc-field"><label class="calc-label">Risk Amount ($)</label><input class="calc-input" id="rr-risk" type="number" placeholder="20" value="20"></div>
+</div>
+<button class="btn btn-primary btn-block" style="margin-top:4px" onclick="calcRR()">Calculate R:R</button>
+<div id="rr-result" style="margin-top:14px"></div>`
+  },
+  pip: {
+    title: 'Pip Value Calculator',
+    html: `<div class="calc-field"><label class="calc-label">Lot Size</label><select class="calc-select" id="pv-lot"><option value="100000">Standard (1.0 lot)</option><option value="10000">Mini (0.1 lot)</option><option value="1000">Micro (0.01 lot)</option></select></div>
+<div class="calc-field"><label class="calc-label">Number of Pips</label><input class="calc-input" id="pv-pips" type="number" placeholder="20" value="20"></div>
+<button class="btn btn-primary btn-block" onclick="calcPip()">Calculate Pip Value</button>
+<div id="pv-result" style="margin-top:14px"></div>`
+  },
+  margin: {
+    title: 'Margin Calculator',
+    html: `<div class="calc-field"><label class="calc-label">Lot Size</label><select class="calc-select" id="m-lot"><option value="100000">Standard (1.0)</option><option value="10000">Mini (0.1)</option><option value="1000">Micro (0.01)</option></select></div>
+<div class="calc-field"><label class="calc-label">Leverage</label><select class="calc-select" id="m-lev"><option value="10">1:10</option><option value="20">1:20</option><option value="30">1:30</option><option value="50">1:50</option><option value="100">1:100</option><option value="200">1:200</option></select></div>
+<div class="calc-field"><label class="calc-label">Current Price</label><input class="calc-input" id="m-price" type="number" placeholder="1.2345" value="1.2345"></div>
+<button class="btn btn-primary btn-block" onclick="calcMargin()">Calculate Margin</button>
+<div id="m-result" style="margin-top:14px"></div>`
+  },
+  'trade-planner': {
+    title: 'Trade Planner',
+    html: `<div class="calc-field"><label class="calc-label">Currency Pair</label><input class="calc-input" id="tp-pair" placeholder="EUR/USD" value="EUR/USD"></div>
+<div class="calc-field"><label class="calc-label">Direction</label><select class="calc-select" id="tp-dir"><option>BUY (Long)</option><option>SELL (Short)</option></select></div>
+<div class="calc-grid">
+<div class="calc-field"><label class="calc-label">Entry Price</label><input class="calc-input" id="tp-e" type="number" placeholder="1.2345"></div>
+<div class="calc-field"><label class="calc-label">Stop Loss</label><input class="calc-input" id="tp-sl" type="number" placeholder="1.2300"></div>
+<div class="calc-field"><label class="calc-label">Take Profit</label><input class="calc-input" id="tp-tp" type="number" placeholder="1.2450"></div>
+<div class="calc-field"><label class="calc-label">Account ($)</label><input class="calc-input" id="tp-acc" type="number" placeholder="1000" value="1000"></div>
+</div>
+<button class="btn btn-primary btn-block" onclick="runTradePlanner()">Generate Trade Plan</button>
+<div id="tp-result" style="margin-top:14px"></div>`
+  }
+};
+
+function openCalc(type) {
+  const def = CALC_DEFS[type];
+  if (!def) return;
+  document.getElementById('calc-modal-title').textContent = def.title;
+  document.getElementById('calc-modal-body').innerHTML = def.html;
+  document.getElementById('calc-modal').classList.add('open');
+}
+function closeCalcModal() { document.getElementById('calc-modal').classList.remove('open'); }
+function closeCalc(e) { if (e.target === document.getElementById('calc-modal')) closeCalcModal(); }
+
+function calcPosition() {
+  const acc = +document.getElementById('c-acc').value || 1000;
+  const risk = +document.getElementById('c-risk').value || 1;
+  const sl = +document.getElementById('c-sl').value;
+  const pv = +document.getElementById('c-pair').value || 10;
+  if (!sl) { toast('Enter stop loss pips'); return; }
+  const riskAmt = acc * (risk / 100);
+  const lots = riskAmt / (sl * pv);
+  document.getElementById('c-result').innerHTML = '<div class="calc-result"><div class="cr-label">Recommended Lot Size</div><div class="cr-val">' + lots.toFixed(2) + ' lots</div><div class="cr-sub">Risk amount: $' + riskAmt.toFixed(2) + ' · Stop: ' + sl + ' pips</div><div class="cr-detail">Standard: ' + lots.toFixed(2) + ' · Mini: ' + (lots * 10).toFixed(1) + ' × 0.1 · Micro: ' + Math.round(lots * 100) + ' × 0.01</div></div>' + (risk <= 2 ? '<div class="result-status rs-good">✓ Risk is within the safe 1-2% rule</div>' : '<div class="result-status rs-bad">⚠️ Risk exceeds 2% — consider reducing</div>');
+}
+
+function calcRR() {
+  const e = +document.getElementById('rr-e').value;
+  const sl = +document.getElementById('rr-sl').value;
+  const tp = +document.getElementById('rr-tp').value;
+  const risk = +document.getElementById('rr-risk').value || 20;
+  if (!e || !sl || !tp) { toast('Fill all price fields'); return; }
+  const rPips = Math.abs((e - sl) * 10000).toFixed(1);
+  const rwPips = Math.abs((tp - e) * 10000).toFixed(1);
+  const rr = (rwPips / rPips).toFixed(2);
+  const reward = (risk * rr).toFixed(2);
+  const cls = rr >= 2 ? 'rs-good' : rr >= 1.5 ? 'rs-ok' : 'rs-bad';
+  const msg = rr >= 2 ? '✓ Excellent R:R — this trade is worth taking' : rr >= 1.5 ? '⚡ Acceptable R:R — proceed with caution' : '⚠️ R:R below 1:1.5 — skip or find a better entry';
+  document.getElementById('rr-result').innerHTML = '<div class="calc-result"><div class="cr-label">Risk:Reward Ratio</div><div class="cr-val">1 : ' + rr + '</div><div class="cr-sub">Risk: ' + rPips + ' pips ($' + risk + ') → Reward: ' + rwPips + ' pips ($' + reward + ')</div></div><div class="result-status ' + cls + '">' + msg + '</div>';
+}
+
+function calcPip() {
+  const lots = +document.getElementById('pv-lot').value;
+  const pips = +document.getElementById('pv-pips').value || 1;
+  const val = (lots * 0.0001 * pips).toFixed(2);
+  document.getElementById('pv-result').innerHTML = '<div class="calc-result"><div class="cr-label">Total Pip Value</div><div class="cr-val">$' + val + '</div><div class="cr-sub">' + pips + ' pips × ' + (lots / 100000).toFixed(2) + ' lot size</div></div>';
+}
+
+function calcMargin() {
+  const lot = +document.getElementById('m-lot').value;
+  const lev = +document.getElementById('m-lev').value;
+  const price = +document.getElementById('m-price').value || 1.2345;
+  const margin = (lot * price / lev).toFixed(2);
+  const control = (lot * price).toFixed(0);
+  document.getElementById('m-result').innerHTML = '<div class="calc-result"><div class="cr-label">Required Margin</div><div class="cr-val">$' + margin + '</div><div class="cr-sub">Controlling $' + Number(control).toLocaleString() + ' with 1:' + lev + ' leverage</div></div>' + (lev <= 30 ? '<div class="result-status rs-good">✓ Conservative leverage — good practice</div>' : lev <= 100 ? '<div class="result-status rs-ok">⚡ Moderate leverage — manage risk carefully</div>' : '<div class="result-status rs-bad">⚠️ High leverage — experienced traders only</div>');
+}
+
+function runTradePlanner() {
+  const pair = document.getElementById('tp-pair').value || 'EUR/USD';
+  const dir = document.getElementById('tp-dir').value;
+  const entry = +document.getElementById('tp-e').value;
+  const sl = +document.getElementById('tp-sl').value;
+  const tp = +document.getElementById('tp-tp').value;
+  const acc = +document.getElementById('tp-acc').value || 1000;
+  if (!entry || !sl || !tp) { toast('Fill entry, SL and TP'); return; }
+  const rPips = Math.abs((entry - sl) * 10000).toFixed(0);
+  const rwPips = Math.abs((tp - entry) * 10000).toFixed(0);
+  const rr = (rwPips / rPips).toFixed(2);
+  const riskAmt = (acc * 0.01).toFixed(2);
+  const lots = (riskAmt / (rPips * 1)).toFixed(2);
+  const isBuy = dir.includes('BUY');
+  const dirCol = isBuy ? '#1a8c38' : '#c62a1a';
+  const cls = rr >= 2 ? 'rs-good' : rr >= 1.5 ? 'rs-ok' : 'rs-bad';
+  const msg = rr >= 2 ? '✓ Strong setup — R:R is healthy. Execute the plan.' : rr >= 1.5 ? '⚡ Acceptable setup — consider if you can improve the entry.' : '⚠️ R:R is weak — wait for a better setup or entry price.';
+  document.getElementById('tp-result').innerHTML = '<div style="background:var(--surface2);border-radius:var(--r2);padding:16px;font-size:14px;border:.5px solid var(--border2)"><div style="font-weight:600;color:var(--text);margin-bottom:14px;font-size:15px">📋 Trade Plan — ' + pair + '</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div style="color:var(--text2)">Direction</div><div style="font-weight:600;color:' + dirCol + '">' + dir + '</div><div style="color:var(--text2)">Entry</div><div>' + entry + '</div><div style="color:var(--text2)">Stop Loss</div><div style="color:var(--red)">' + sl + ' (' + rPips + ' pips)</div><div style="color:var(--text2)">Take Profit</div><div style="color:var(--green)">' + tp + ' (' + rwPips + ' pips)</div><div style="color:var(--text2)">R:R Ratio</div><div style="font-weight:700;color:' + (rr >= 2 ? 'var(--green)' : rr >= 1.5 ? 'var(--orange)' : 'var(--red)') + '">1 : ' + rr + '</div><div style="color:var(--text2)">Risk (1%)</div><div>$' + riskAmt + '</div><div style="color:var(--text2)">Lot Size</div><div style="font-weight:600">' + lots + ' lots</div></div></div><div class="result-status ' + cls + '" style="margin-top:10px">' + msg + '</div>';
+}
+
+// ── QUIZZES ──
+const QUIZZES = {
+  basics: [
+    { q: "What is the daily trading volume of the Forex market?", opts: ["$700 million", "$7.5 trillion", "$75 billion", "$750 million"], ans: 1, exp: "Forex trades over $7.5 trillion per day — more than all global stock markets combined. This massive liquidity is why you can enter and exit positions instantly." },
+    { q: "Retail traders represent approximately what percentage of Forex volume?", opts: ["50%", "25%", "5%", "15%"], ans: 2, exp: "Retail traders are only ~5% of total volume. The other 95% is banks, hedge funds, and institutions. Your job is to follow their footprints, not fight them." },
+    { q: "When is the Forex market open for trading?", opts: ["Monday–Friday, 24 hours", "Monday–Friday, 9am–5pm only", "7 days a week, 24 hours", "Weekdays, 8am–8pm GMT"], ans: 0, exp: "Forex operates 24 hours a day from Monday through Friday, across Tokyo, London, and New York sessions. It's closed on weekends." }
+  ],
+  risk: [
+    { q: "What is the maximum percentage you should risk per trade as a beginner?", opts: ["10%", "5%", "1–2%", "0.1%"], ans: 2, exp: "The 1–2% rule is the golden law. At 1% risk, you need 100 consecutive losses to blow your account. This is how you survive long enough for your edge to work." },
+    { q: "You risk $100 and target $200 profit. What is your R:R ratio?", opts: ["1:1", "1:2", "2:1", "1:3"], ans: 1, exp: "Risk $100, reward $200 = 1:2 R:R. This is the absolute minimum acceptable ratio. With 1:2 R:R, you only need a 35% win rate to be profitable." },
+    { q: "With a 1:2 R:R, what win rate do you need to break even?", opts: ["60%", "75%", "50%", "About 34%"], ans: 3, exp: "With 1:2 R:R, breaking even requires winning only 1 in 3 trades (~34%). Above that threshold you're profitable. This is the mathematical power of proper R:R." },
+    { q: "When your trade moves against you, you should:", opts: ["Move SL further to give it more room", "Double down to average your entry", "Let it hit your pre-planned stop loss", "Close immediately regardless of your plan"], ans: 2, exp: "Let your pre-planned stop loss do its job. You calculated the maximum acceptable loss before entry. Moving it further turns a controlled risk into an uncontrolled one." }
+  ],
+  structure: [
+    { q: "An uptrend is defined by:", opts: ["Lower highs and lower lows", "Higher highs and higher lows", "Equal highs and higher lows", "Random price movement"], ans: 1, exp: "Uptrend = Higher Highs + Higher Lows. Every successive peak and trough is higher than the last. This is the fundamental definition you must be able to identify instantly." },
+    { q: "In a clear uptrend, the only trades you should take are:", opts: ["Sell at the highs", "Buy at any point", "Buy at pullbacks to support/HL levels", "Wait for the trend to end then buy"], ans: 2, exp: "In an uptrend, ONLY buy pullbacks to higher low levels, EMAs, or key support. Trading against the trend statistically loses money long-term." },
+    { q: "A Break of Structure (BOS) occurs when:", opts: ["Price consolidates sideways", "A previous significant high or low is broken", "An indicator crosses zero", "The spread widens suddenly"], ans: 1, exp: "BOS = price breaks a significant prior high or low with momentum. This either confirms trend continuation (BOS in trend direction) or warns of reversal (BOS against trend)." }
+  ],
+  candles: [
+    { q: "What does a Hammer candlestick signal?", opts: ["Bearish continuation", "Bullish reversal", "Market indecision", "Bearish reversal"], ans: 1, exp: "A Hammer has a small body near the top and a long lower wick. It shows strong rejection of lower prices — buyers stepped in aggressively, signaling a potential bullish reversal." },
+    { q: "For a candlestick pattern to be tradeable, it MUST:", opts: ["Appear on the 1-minute chart", "Form at a key support/resistance level or order block", "Have a very large body", "Be confirmed by 5 other indicators"], ans: 1, exp: "Critical rule: candlestick patterns only have statistical meaning when they form at significant price levels. A hammer in empty space means nothing. Context is everything." },
+    { q: "A Bearish Engulfing candle indicates:", opts: ["Buyers have taken control", "Sellers completely overwhelmed buyers", "Market is ranging", "A breakout to the upside"], ans: 1, exp: "Bearish Engulfing = a large red candle that completely engulfs the prior green candle. It shows sellers dominated the entire session, a strong reversal signal at resistance." }
+  ],
+  trend: [
+    { q: "Which timeframe should you analyze FIRST when looking for a trend?", opts: ["1-minute", "5-minute", "Daily (D1)", "1-hour"], ans: 2, exp: "Always start with the Daily chart. It shows the macro institutional trend. Then drill down to H4, then H1 for your entry. The Daily trend is the most important factor." },
+    { q: "The best entry method in trend following is:", opts: ["Buy at the highest point of the trend", "Wait for a pullback to a key level then enter", "Enter randomly during the trend", "Buy after a massive bullish candle"], ans: 1, exp: "Pullback entries give you the best R:R. You enter during a temporary retracement, placing your stop below the pullback low — tight stop, large potential reward." },
+    { q: "If the Daily chart shows a downtrend but you want to buy on M15, you should:", opts: ["Buy — the small timeframe is more accurate", "Skip the trade — never fight the Daily trend", "Double your position size for confidence", "Buy but use a very small stop loss"], ans: 1, exp: "Never fight the Daily trend. When higher and lower timeframes conflict, the higher timeframe ALWAYS wins long-term. Trading against it is statistically expensive." }
+  ],
+  psych: [
+    { q: "After 2 consecutive losses, the correct action is:", opts: ["Double size to recover losses faster", "Stop trading for the day and review your plan", "Keep trading — it must turn around soon", "Switch to a shorter timeframe"], ans: 1, exp: "After 2 losses, stop for the day. This prevents the revenge trading spiral that turns a $40 loss into a $400 loss. Your mental state is compromised — protect your capital." },
+    { q: "FOMO (Fear of Missing Out) causes traders to:", opts: ["Wait patiently for clean setups", "Chase price after it has already moved", "Use proper position sizing", "Journal their trades"], ans: 1, exp: "FOMO makes you enter trades late — when the easy money is already made. Late entries have poor R:R and high emotional pressure. The cure: accept missed trades as free." },
+    { q: "A trading journal primarily helps you:", opts: ["Predict future market direction", "Identify and fix patterns in your own trading behavior", "Calculate pip values automatically", "Find entry signals you've been missing"], ans: 1, exp: "A trading journal reveals YOUR patterns — where you break rules, how emotions affect you, what conditions produce your best results. It's how amateur traders become professional ones." }
+  ],
+  indicators: [
+    { q: "RSI reading below 30 suggests:", opts: ["Strong bullish momentum", "Market is overbought", "Market is oversold — potential buy zone", "No meaningful signal"], ans: 2, exp: "RSI below 30 = oversold. In an uptrend at a key support level, this is a high-probability buy signal. Combine with a candlestick confirmation for maximum reliability." },
+    { q: "The Golden Cross occurs when:", opts: ["EMA 50 crosses above EMA 200", "Price hits a resistance level", "RSI crosses above 70", "MACD histogram goes negative"], ans: 0, exp: "Golden Cross = EMA 50 crosses above EMA 200. This is a powerful long-term bullish signal. Many institutional algorithms buy this signal automatically, creating momentum." },
+    { q: "Bollinger Bands squeezing close together indicates:", opts: ["Very high current volatility", "A large price move is building and likely imminent", "The trend is very strong", "RSI is in overbought territory"], ans: 1, exp: "Band squeeze = low volatility consolidation. Energy is building. This almost always precedes a major breakout. Position yourself for the breakout using direction from the higher timeframe trend." }
+  ]
+};
+
+let qSet = [], qIdx = 0, qScore = 0;
+function startQuiz(type) {
+  qSet = QUIZZES[type] || [];
+  qIdx = 0; qScore = 0;
+  renderQuestion();
+  document.getElementById('quiz-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeQuiz() {
+  document.getElementById('quiz-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function renderQuestion() {
+  const pct = Math.round((qIdx / qSet.length) * 100);
+  document.getElementById('quiz-progress-bar').style.width = pct + '%';
+  document.getElementById('quiz-counter').textContent = qIdx + 1 + ' / ' + qSet.length;
+  if (qIdx >= qSet.length) {
+    const score = Math.round(qScore / qSet.length * 100);
+    document.getElementById('quiz-body').innerHTML = '<div style="text-align:center;padding:40px 0"><div style="font-size:72px;margin-bottom:20px">' + (score >= 70 ? '🏆' : '📚') + '</div><div style="font-family:\'Instrument Serif\',serif;font-style:italic;font-size:32px;color:var(--text);margin-bottom:8px">' + (score >= 70 ? 'Well done!' : 'Keep studying') + '</div><div style="font-size:56px;font-weight:700;color:var(--accent);margin-bottom:8px">' + score + '%</div><div style="font-size:16px;color:var(--text2);margin-bottom:24px">' + qScore + ' of ' + qSet.length + ' correct</div><div style="font-size:14px;color:var(--text2);max-width:360px;margin:0 auto 32px;line-height:1.65">' + (score >= 80 ? 'Excellent understanding. You\'re ready for the next module.' : score >= 60 ? 'Good progress. Review the lesson once more for full mastery.' : 'Review this lesson carefully — this knowledge is foundational to everything that follows.') + '</div><button class="btn btn-primary" onclick="closeQuiz()">Back to Lessons</button></div>';
+    return;
+  }
+  const q = qSet[qIdx];
+  document.getElementById('quiz-body').innerHTML = '<div class="q-num">Question ' + (qIdx + 1) + ' of ' + qSet.length + '</div><div class="q-text">' + q.q + '</div>' + q.opts.map((o, i) => '<div class="q-opt" id="qo' + i + '" onclick="answerQ(' + i + ')">' + o + '</div>').join('') + '<div class="q-explain" id="qexplain">' + q.exp + '</div>';
+}
+function answerQ(i) {
+  const q = qSet[qIdx];
+  document.querySelectorAll('.q-opt').forEach(o => o.style.pointerEvents = 'none');
+  if (i === q.ans) { document.getElementById('qo' + i).classList.add('correct'); qScore++; }
+  else { document.getElementById('qo' + i).classList.add('wrong'); document.getElementById('qo' + q.ans).classList.add('correct'); }
+  document.getElementById('qexplain').classList.add('show');
+  setTimeout(() => { qIdx++; renderQuestion(); }, 2000);
+}
+
+// ── PROGRESS ──
+const MODULES = [
+  { n: '1 · Foundations', done: 3, total: 5 },
+  { n: '2 · Market Structure', done: 2, total: 4 },
+  { n: '3 · Technical Analysis', done: 1, total: 4 },
+  { n: '4 · Risk Management', done: 0, total: 3 },
+  { n: '5 · Strategies', done: 0, total: 5 },
+  { n: '6 · Psychology', done: 0, total: 3 }
+];
+function renderProgress() {
+  const el = document.getElementById('mod-progress-list');
+  if (!el) return;
+  el.innerHTML = MODULES.map(m => {
+    const pct = Math.round(m.done / m.total * 100);
+    return '<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:14px;color:var(--text)">Module ' + m.n + '</span><span style="font-size:12px;color:var(--text2)">' + m.done + ' / ' + m.total + '</span></div><div class="prog-sm"><div class="prog-sm-fill" style="width:' + pct + '%"></div></div></div>';
+  }).join('');
+}
+renderProgress();
+
+// ── TOAST ──
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ── KEYBOARD SHORTCUT: ESC closes overlays ──
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (document.getElementById('quiz-modal').classList.contains('open')) closeQuiz();
+    else if (document.getElementById('lesson-overlay').classList.contains('open')) closeLesson();
+    else if (document.getElementById('calc-modal').classList.contains('open')) closeCalcModal();
+    else if (document.getElementById('mobile-nav').classList.contains('open')) closeMobileNav();
+  }
+});
+</script>
+</body>
+</html>
